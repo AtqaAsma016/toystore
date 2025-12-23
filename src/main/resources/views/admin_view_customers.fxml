@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.wonderlandtoystore.controllers.AdminViewCustomersController"
+            stylesheets="@../css/admin.css">
+
+    <top>
+        <HBox styleClass="admin-nav" alignment="CENTER_LEFT" spacing="20">
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+
+            <Label text="🎪 Wonderland Toy Store - Admin Panel" styleClass="nav-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="← Back to Dashboard" onAction="#handleBackToDashboard" styleClass="nav-button"/>
+            <Label fx:id="adminLabel" text="Admin" styleClass="admin-label"/>
+            <Button text="Logout" onAction="#handleLogout" styleClass="btn-logout"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="20">
+            <padding>
+                <Insets top="30" right="30" bottom="30" left="30"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="20">
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="👥 View Customers" styleClass="page-title"/>
+                    <Label text="Manage and view customer information" styleClass="page-subtitle"/>
+                </VBox>
+                <Button text="🔄 Refresh" onAction="#handleRefresh" styleClass="btn-action" prefWidth="120"/>
+                <Button text="📊 Export CSV" onAction="#handleExport" styleClass="btn-action" prefWidth="120"/>
+            </HBox>
+
+            <HBox spacing="15" styleClass="filter-bar" alignment="CENTER_LEFT">
+                <padding>
+                    <Insets top="15" right="15" bottom="15" left="15"/>
+                </padding>
+                <Label text="Search:" styleClass="filter-label"/>
+                <TextField fx:id="searchField" promptText="Search by name, username, or email..." styleClass="search-input" prefWidth="400"/>
+                <Button text="🔍 Search" onAction="#handleSearch" styleClass="btn-filter"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Clear" onAction="#handleClearSearch" styleClass="btn-clear-filter"/>
+            </HBox>
+
+            <VBox spacing="10" VBox.vgrow="ALWAYS" styleClass="table-container">
+                <Label fx:id="resultsLabel" text="Showing 0 customers" styleClass="results-label"/>
+
+                <TableView fx:id="customersTable" styleClass="admin-table" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="idColumn" text="ID" prefWidth="60"/>
+                        <TableColumn fx:id="fullNameColumn" text="Full Name" prefWidth="180"/>
+                        <TableColumn fx:id="usernameColumn" text="Username" prefWidth="130"/>
+                        <TableColumn fx:id="emailColumn" text="Email" prefWidth="200"/>
+                        <TableColumn fx:id="ordersColumn" text="Orders" prefWidth="80"/>
+                        <TableColumn fx:id="totalSpentColumn" text="Total Spent" prefWidth="120"/>
+                        <TableColumn fx:id="joinedColumn" text="Joined Date" prefWidth="150"/>
+                        <TableColumn fx:id="actionsColumn" text="Actions" prefWidth="230"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <HBox spacing="20" alignment="CENTER">
+                <VBox styleClass="stat-card" alignment="CENTER" spacing="10" prefWidth="200" prefHeight="100">
+                    <padding>
+                        <Insets top="15" right="15" bottom="15" left="15"/>
+                    </padding>
+                    <Label text="👥" style="-fx-font-size: 32px;"/>
+                    <Label text="Total Customers" style="-fx-font-size: 12px;"/>
+                    <Label fx:id="totalCustomersLabel" text="0" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+                </VBox>
+
+                <VBox styleClass="stat-card" alignment="CENTER" spacing="10" prefWidth="200" prefHeight="100">
+                    <padding>
+                        <Insets top="15" right="15" bottom="15" left="15"/>
+                    </padding>
+                    <Label text="⭐" style="-fx-font-size: 32px;"/>
+                    <Label text="Active Customers" style="-fx-font-size: 12px;"/>
+                    <Label fx:id="activeCustomersLabel" text="0" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+                </VBox>
+
+                <VBox styleClass="stat-card" alignment="CENTER" spacing="10" prefWidth="200" prefHeight="100">
+                    <padding>
+                        <Insets top="15" right="15" bottom="15" left="15"/>
+                    </padding>
+                    <Label text="💰" style="-fx-font-size: 32px;"/>
+                    <Label text="Total Revenue" style="-fx-font-size: 12px;"/>
+                    <Label fx:id="totalRevenueLabel" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+                </VBox>
+            </HBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>

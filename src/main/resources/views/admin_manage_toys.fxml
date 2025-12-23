@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.wonderlandtoystore.controllers.AdminManageToysController"
+            stylesheets="@../css/admin.css">
+
+    <!-- Top Navigation Bar -->
+    <top>
+        <HBox styleClass="admin-nav" alignment="CENTER_LEFT" spacing="20">
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+
+            <Label text="🎪 Wonderland Toy Store - Admin Panel" styleClass="nav-title"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button text="← Back to Dashboard" onAction="#handleBackToDashboard" styleClass="nav-button"/>
+            <Label fx:id="adminLabel" text="Admin" styleClass="admin-label"/>
+            <Button text="Logout" onAction="#handleLogout" styleClass="btn-logout"/>
+        </HBox>
+    </top>
+
+    <!-- Center - Manage Toys Content -->
+    <center>
+        <VBox spacing="20">
+            <padding>
+                <Insets top="30" right="30" bottom="30" left="30"/>
+            </padding>
+
+            <!-- Page Header -->
+            <HBox alignment="CENTER_LEFT" spacing="20">
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="🧸 Manage Toys" styleClass="page-title"/>
+                    <Label text="Add, edit, or remove toys from your inventory" styleClass="page-subtitle"/>
+                </VBox>
+
+                <Button text="+ Add New Toy" onAction="#handleAddToy"
+                        styleClass="btn-action,btn-action-primary" prefWidth="160"/>
+            </HBox>
+
+            <!-- Search and Filter Bar -->
+            <HBox spacing="15" styleClass="filter-bar" alignment="CENTER_LEFT">
+                <padding>
+                    <Insets top="15" right="15" bottom="15" left="15"/>
+                </padding>
+
+                <TextField fx:id="searchField" promptText="Search toys by name..."
+                           styleClass="search-input" prefWidth="300"/>
+
+                <Button text="🔍 Search" onAction="#handleSearch" styleClass="btn-filter"/>
+
+                <Label text="Category:" styleClass="filter-label"/>
+                <ComboBox fx:id="categoryFilterCombo" styleClass="filter-combo"
+                          onAction="#handleFilter" prefWidth="180"/>
+
+                <Label text="Stock:" styleClass="filter-label"/>
+                <ComboBox fx:id="stockFilterCombo" styleClass="filter-combo"
+                          onAction="#handleFilter" prefWidth="150"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button text="Clear Filters" onAction="#handleClearFilters" styleClass="btn-clear-filter"/>
+            </HBox>
+
+            <!-- Toys Table -->
+            <VBox spacing="10" VBox.vgrow="ALWAYS" styleClass="table-container">
+                <Label fx:id="resultsLabel" text="Showing 0 toys" styleClass="results-label"/>
+
+                <TableView fx:id="toysTable" styleClass="admin-table" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="idColumn" text="ID" prefWidth="60"/>
+                        <TableColumn fx:id="nameColumn" text="Toy Name" prefWidth="250"/>
+                        <TableColumn fx:id="categoryColumnTable" text="Category" prefWidth="150"/>
+                        <TableColumn fx:id="priceColumnTable" text="Price" prefWidth="100"/>
+                        <TableColumn fx:id="stockColumnTable" text="Stock" prefWidth="100"/>
+                        <TableColumn fx:id="statusColumnTable" text="Status" prefWidth="120"/>
+                        <TableColumn fx:id="actionsColumn" text="Actions" prefWidth="200"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+        </VBox>
+    </center>
+
+    <!-- Add/Edit Toy Dialog (Hidden by default) -->
+    <right>
+        <VBox fx:id="toyFormPanel" styleClass="form-panel" spacing="20" prefWidth="400"
+              visible="false" managed="false">
+            <padding>
+                <Insets top="30" right="25" bottom="30" left="25"/>
+            </padding>
+
+            <!-- Form Header -->
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label fx:id="formTitleLabel" text="Add New Toy" styleClass="form-panel-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="✕" onAction="#handleCloseForm" styleClass="btn-close-form"/>
+            </HBox>
+
+            <Separator/>
+
+            <ScrollPane fitToWidth="true" styleClass="form-scroll" VBox.vgrow="ALWAYS">
+                <VBox spacing="15">
+                    <!-- Toy ID (hidden for new, shown for edit) -->
+                    <TextField fx:id="toyIdField" visible="false" managed="false"/>
+
+                    <!-- Toy Name -->
+                    <VBox spacing="5">
+                        <Label text="Toy Name *" styleClass="form-label"/>
+                        <TextField fx:id="toyNameField" promptText="Enter toy name"
+                                   styleClass="form-input"/>
+                    </VBox>
+
+                    <!-- Description -->
+                    <VBox spacing="5">
+                        <Label text="Description *" styleClass="form-label"/>
+                        <TextArea fx:id="descriptionArea" promptText="Enter toy description"
+                                  styleClass="form-textarea" prefRowCount="4"/>
+                    </VBox>
+
+                    <!-- Category -->
+                    <VBox spacing="5">
+                        <Label text="Category *" styleClass="form-label"/>
+                        <ComboBox fx:id="categoryCombo" styleClass="form-combo"
+                                  promptText="Select category" maxWidth="Infinity"/>
+                    </VBox>
+
+                    <!-- Price -->
+                    <VBox spacing="5">
+                        <Label text="Price (PKR) *" styleClass="form-label"/>
+                        <TextField fx:id="priceField" promptText="0.00"
+                                   styleClass="form-input"/>
+                    </VBox>
+
+                    <!-- Stock Quantity -->
+                    <VBox spacing="5">
+                        <Label text="Stock Quantity *" styleClass="form-label"/>
+                        <Spinner fx:id="stockSpinner" styleClass="form-spinner"
+                                 editable="true" maxWidth="Infinity"/>
+                    </VBox>
+
+                    <!-- Image URL -->
+                    <VBox spacing="5">
+                        <Label text="Image Filename" styleClass="form-label"/>
+                        <TextField fx:id="imageUrlField" promptText="e.g., hero1.jpg"
+                                   styleClass="form-input"/>
+                        <Label text="Place image in src/main/resources/assets/images/"
+                               styleClass="hint-label"/>
+                    </VBox>
+
+                    <!-- Error/Success Message -->
+                    <Label fx:id="formMessageLabel" styleClass="form-message"
+                           visible="false" managed="false" wrapText="true"/>
+                </VBox>
+            </ScrollPane>
+
+            <!-- Form Actions -->
+            <HBox spacing="10">
+                <Button fx:id="saveButton" text="Save Toy" onAction="#handleSaveToy"
+                        styleClass="btn-save" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                <Button text="Cancel" onAction="#handleCloseForm"
+                        styleClass="btn-cancel" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+            </HBox>
+
+        </VBox>
+    </right>
+
+</BorderPane>
+

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.wonderlandtoystore.controllers.AdminViewOrdersController"
+            stylesheets="@../css/admin.css">
+
+    <!-- Top Navigation Bar -->
+    <top>
+        <HBox styleClass="admin-nav" alignment="CENTER_LEFT" spacing="20">
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+
+            <Label text="🎪 Wonderland Toy Store - Admin Panel" styleClass="nav-title"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button text="← Back to Dashboard" onAction="#handleBackToDashboard" styleClass="nav-button"/>
+            <Label fx:id="adminLabel" text="Admin" styleClass="admin-label"/>
+            <Button text="Logout" onAction="#handleLogout" styleClass="btn-logout"/>
+        </HBox>
+    </top>
+
+    <!-- Center - View Orders Content -->
+    <center>
+        <VBox spacing="20">
+            <padding>
+                <Insets top="30" right="30" bottom="30" left="30"/>
+            </padding>
+
+            <!-- Page Header -->
+            <HBox alignment="CENTER_LEFT" spacing="20">
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="📦 View Orders" styleClass="page-title"/>
+                    <Label text="Manage and track customer orders" styleClass="page-subtitle"/>
+                </VBox>
+            </HBox>
+
+            <!-- Filter Bar -->
+            <HBox spacing="15" styleClass="filter-bar" alignment="CENTER_LEFT">
+                <padding>
+                    <Insets top="15" right="15" bottom="15" left="15"/>
+                </padding>
+
+                <Label text="Filter by Status:" styleClass="filter-label"/>
+                <ComboBox fx:id="statusFilterCombo" styleClass="filter-combo"
+                          onAction="#handleFilter" prefWidth="180"/>
+
+                <Label text="Search:" styleClass="filter-label"/>
+                <TextField fx:id="searchField" promptText="Search by order ID or customer..."
+                           styleClass="search-input" prefWidth="250"/>
+                <Button text="🔍 Search" onAction="#handleSearch" styleClass="btn-filter"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button text="Clear Filters" onAction="#handleClearFilters" styleClass="btn-clear-filter"/>
+            </HBox>
+
+            <!-- Orders Table -->
+            <VBox spacing="10" VBox.vgrow="ALWAYS" styleClass="table-container">
+                <Label fx:id="resultsLabel" text="Showing 0 orders" styleClass="results-label"/>
+
+                <TableView fx:id="ordersTable" styleClass="admin-table" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="orderIdColumn" text="Order ID" prefWidth="100"/>
+                        <TableColumn fx:id="orderDateColumn" text="Date" prefWidth="180"/>
+                        <TableColumn fx:id="customerColumn" text="Customer" prefWidth="200"/>
+                        <TableColumn fx:id="itemsColumn" text="Items" prefWidth="80"/>
+                        <TableColumn fx:id="subtotalColumn" text="Subtotal" prefWidth="100"/>
+                        <TableColumn fx:id="totalColumn" text="Total" prefWidth="100"/>
+                        <TableColumn fx:id="statusColumn" text="Status" prefWidth="150"/>
+                        <TableColumn fx:id="actionsColumn" text="Actions" prefWidth="250"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>

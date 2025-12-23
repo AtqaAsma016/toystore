@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      spacing="30" alignment="CENTER" style="-fx-padding: 40;">
+
+    <!-- Welcome Section -->
+    <VBox alignment="CENTER" spacing="15">
+        <Text text="🎪 Welcome to Wonderland Toy Store!"
+              style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-fill: #333;"/>
+        <Label text="Discover amazing toys for kids of all ages!"
+               style="-fx-font-size: 18px; -fx-text-fill: #666;"/>
+    </VBox>
+
+    <!-- Featured Categories -->
+    <VBox spacing="20" style="-fx-background-color: white; -fx-padding: 30;
+                              -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, #ddd, 10, 0, 0, 2);">
+        <Label text="🎯 Shop by Category"
+               style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+
+        <GridPane hgap="20" vgap="20" alignment="CENTER">
+            <!-- Row 1 -->
+            <Button text="🦸 Action Figures" GridPane.columnIndex="0" GridPane.rowIndex="0"
+                    style="-fx-font-size: 16px; -fx-padding: 20 40; -fx-background-color: #667eea;
+                           -fx-text-fill: white; -fx-cursor: hand; -fx-background-radius: 8;
+                           -fx-min-width: 200; -fx-min-height: 80;"/>
+
+            <Button text="🎎 Dolls" GridPane.columnIndex="1" GridPane.rowIndex="0"
+                    style="-fx-font-size: 16px; -fx-padding: 20 40; -fx-background-color: #e91e63;
+                           -fx-text-fill: white; -fx-cursor: hand; -fx-background-radius: 8;
+                           -fx-min-width: 200; -fx-min-height: 80;"/>
+
+            <Button text="🎲 Board Games" GridPane.columnIndex="2" GridPane.rowIndex="0"
+                    style="-fx-font-size: 16px; -fx-padding: 20 40; -fx-background-color: #ff9800;
+                           -fx-text-fill: white; -fx-cursor: hand; -fx-background-radius: 8;
+                           -fx-min-width: 200; -fx-min-height: 80;"/>
+
+            <!-- Row 2 -->
+            <Button text="📚 Educational" GridPane.columnIndex="0" GridPane.rowIndex="1"
+                    style="-fx-font-size: 16px; -fx-padding: 20 40; -fx-background-color: #4caf50;
+                           -fx-text-fill: white; -fx-cursor: hand; -fx-background-radius: 8;
+                           -fx-min-width: 200; -fx-min-height: 80;"/>
+
+            <Button text="⚽ Outdoor Toys" GridPane.columnIndex="1" GridPane.rowIndex="1"
+                    style="-fx-font-size: 16px; -fx-padding: 20 40; -fx-background-color: #00bcd4;
+                           -fx-text-fill: white; -fx-cursor: hand; -fx-background-radius: 8;
+                           -fx-min-width: 200; -fx-min-height: 80;"/>
+
+            <Button text="🧩 Puzzles" GridPane.columnIndex="2" GridPane.rowIndex="1"
+                    style="-fx-font-size: 16px; -fx-padding: 20 40; -fx-background-color: #9c27b0;
+                           -fx-text-fill: white; -fx-cursor: hand; -fx-background-radius: 8;
+                           -fx-min-width: 200; -fx-min-height: 80;"/>
+        </GridPane>
+    </VBox>
+
+    <!-- Call to Action -->
+    <HBox spacing="20" alignment="CENTER">
+        <Button text="🛍️ Browse All Products"
+                style="-fx-font-size: 18px; -fx-padding: 15 40; -fx-background-color: #667eea;
+                       -fx-text-fill: white; -fx-cursor: hand; -fx-background-radius: 8;
+                       -fx-effect: dropshadow(gaussian, rgba(102, 126, 234, 0.4), 10, 0, 0, 4);"/>
+
+        <Button text="🎁 Special Offers"
+                style="-fx-font-size: 18px; -fx-padding: 15 40; -fx-background-color: #e74c3c;
+                       -fx-text-fill: white; -fx-cursor: hand; -fx-background-radius: 8;
+                       -fx-effect: dropshadow(gaussian, rgba(231, 76, 60, 0.4), 10, 0, 0, 4);"/>
+    </HBox>
+
+</VBox>

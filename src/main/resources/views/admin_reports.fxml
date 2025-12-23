@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.wonderlandtoystore.controllers.AdminReportsController"
+            stylesheets="@../css/admin.css">
+
+    <!-- Top Navigation Bar -->
+    <top>
+        <HBox styleClass="admin-nav" alignment="CENTER_LEFT" spacing="20">
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+
+            <Label text="🎪 Wonderland Toy Store - Admin Panel" styleClass="nav-title"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button text="← Back to Dashboard" onAction="#handleBackToDashboard" styleClass="nav-button"/>
+            <Label fx:id="adminLabel" text="Admin" styleClass="admin-label"/>
+            <Button text="Logout" onAction="#handleLogout" styleClass="btn-logout"/>
+        </HBox>
+    </top>
+
+    <!-- Center - Reports Content -->
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="dashboard-scroll">
+            <VBox spacing="25">
+                <padding>
+                    <Insets top="30" right="30" bottom="30" left="30"/>
+                </padding>
+
+                <!-- Page Header -->
+                <VBox spacing="5">
+                    <Text text="📊 Sales Reports" styleClass="page-title"/>
+                    <Label text="View detailed sales analytics and export reports" styleClass="page-subtitle"/>
+                </VBox>
+
+                <!-- Report Type Tabs -->
+                <TabPane>
+                    <!-- Sales Summary Tab -->
+                    <Tab text="Sales Summary" closable="false">
+                        <VBox spacing="20">
+                            <padding>
+                                <Insets top="20" right="20" bottom="20" left="20"/>
+                            </padding>
+
+                            <!-- Date Range Selection -->
+                            <VBox spacing="15" styleClass="section-card">
+                                <padding>
+                                    <Insets top="15" right="15" bottom="15" left="15"/>
+                                </padding>
+
+                                <Label text="Select Date Range" styleClass="section-title"/>
+
+                                <HBox spacing="15" alignment="CENTER_LEFT">
+                                    <Label text="From:" style="-fx-font-size: 14px;"/>
+                                    <DatePicker fx:id="startDatePicker" style="-fx-font-size: 14px;"/>
+
+                                    <Label text="To:" style="-fx-font-size: 14px;"/>
+                                    <DatePicker fx:id="endDatePicker" style="-fx-font-size: 14px;"/>
+
+                                    <Region HBox.hgrow="ALWAYS"/>
+
+                                    <Button text="🔄 Quick Reports" onAction="#handleQuickReports"
+                                            styleClass="btn-action,btn-action-info"/>
+                                </HBox>
+
+                                <!-- Quick Report Buttons -->
+                                <HBox spacing="10" alignment="CENTER_LEFT">
+                                    <Button text="This Month" onAction="#handleThisMonth"
+                                            styleClass="btn-secondary" prefWidth="120"/>
+                                    <Button text="Last 30 Days" onAction="#handleLast30Days"
+                                            styleClass="btn-secondary" prefWidth="120"/>
+                                    <Button text="This Year" onAction="#handleThisYear"
+                                            styleClass="btn-secondary" prefWidth="120"/>
+                                    <Button text="Generate" onAction="#handleGenerateReport"
+                                            styleClass="btn-action,btn-action-primary" prefWidth="120"/>
+                                </HBox>
+                            </VBox>
+
+                            <!-- Summary Cards -->
+                            <HBox spacing="20" alignment="CENTER">
+                                <VBox styleClass="stat-card,stat-card-blue" HBox.hgrow="ALWAYS"
+                                      prefHeight="120">
+                                    <padding>
+                                        <Insets top="20" right="20" bottom="20" left="20"/>
+                                    </padding>
+                                    <Label text="📦 Total Orders" styleClass="stat-label"/>
+                                    <Label fx:id="summaryTotalOrdersLabel" text="0" styleClass="stat-value"/>
+                                </VBox>
+
+                                <VBox styleClass="stat-card,stat-card-green" HBox.hgrow="ALWAYS"
+                                      prefHeight="120">
+                                    <padding>
+                                        <Insets top="20" right="20" bottom="20" left="20"/>
+                                    </padding>
+                                    <Label text="💰 Total Revenue" styleClass="stat-label"/>
+                                    <Label fx:id="summaryTotalRevenueLabel" text="PKR 0.00" styleClass="stat-value"/>
+                                </VBox>
+
+                                <VBox styleClass="stat-card,stat-card-yellow" HBox.hgrow="ALWAYS"
+                                      prefHeight="120">
+                                    <padding>
+                                        <Insets top="20" right="20" bottom="20" left="20"/>
+                                    </padding>
+                                    <Label text="📊 Avg Order Value" styleClass="stat-label"/>
+                                    <Label fx:id="summaryAvgOrderLabel" text="PKR 0.00" styleClass="stat-value"/>
+                                </VBox>
+
+                                <VBox styleClass="stat-card,stat-card-purple" HBox.hgrow="ALWAYS"
+                                      prefHeight="120">
+                                    <padding>
+                                        <Insets top="20" right="20" bottom="20" left="20"/>
+                                    </padding>
+                                    <Label text="✓ Delivered Orders" styleClass="stat-label"/>
+                                    <Label fx:id="summaryDeliveredLabel" text="0" styleClass="stat-value"/>
+                                </VBox>
+                            </HBox>
+
+                            <!-- Additional Stats -->
+                            <HBox spacing="20" alignment="CENTER">
+                                <VBox styleClass="stat-card,stat-card-orange" HBox.hgrow="ALWAYS"
+                                      prefHeight="120">
+                                    <padding>
+                                        <Insets top="20" right="20" bottom="20" left="20"/>
+                                    </padding>
+                                    <Label text="⏳ Pending Orders" styleClass="stat-label"/>
+                                    <Label fx:id="summaryPendingLabel" text="0" styleClass="stat-value"/>
+                                </VBox>
+
+                                <VBox styleClass="stat-card,stat-card-teal" HBox.hgrow="ALWAYS"
+                                      prefHeight="120">
+                                    <padding>
+                                        <Insets top="20" right="20" bottom="20" left="20"/>
+                                    </padding>
+                                    <Label text="💳 Total Tax" styleClass="stat-label"/>
+                                    <Label fx:id="summaryTaxLabel" text="PKR 0.00" styleClass="stat-value"/>
+                                </VBox>
+
+                                <VBox styleClass="stat-card,stat-card-info" HBox.hgrow="ALWAYS"
+                                      prefHeight="120">
+                                    <padding>
+                                        <Insets top="20" right="20" bottom="20" left="20"/>
+                                    </padding>
+                                    <Label text="🚚 Total Shipping" styleClass="stat-label"/>
+                                    <Label fx:id="summaryShippingLabel" text="PKR 0.00" styleClass="stat-value"/>
+                                </VBox>
+                            </HBox>
+
+                            <!-- Export Buttons -->
+                            <HBox spacing="15" alignment="CENTER_LEFT">
+                                <Button text="📥 Export as CSV" onAction="#handleExportCSV"
+                                        styleClass="btn-action,btn-action-success" prefWidth="180"/>
+                                <Button text="📄 Export as PDF" onAction="#handleExportPDF"
+                                        styleClass="btn-action,btn-action-primary" prefWidth="180"/>
+                            </HBox>
+                        </VBox>
+                    </Tab>
+
+                    <!-- Top Products Tab -->
+                    <Tab text="Top Selling Products" closable="false">
+                        <VBox spacing="20">
+                            <padding>
+                                <Insets top="20" right="20" bottom="20" left="20"/>
+                            </padding>
+
+                            <HBox spacing="15" alignment="CENTER_LEFT">
+                                <Label text="Date Range:" style="-fx-font-size: 14px;"/>
+                                <DatePicker fx:id="topProductsStartDate" style="-fx-font-size: 14px;"/>
+                                <Label text="to" style="-fx-font-size: 14px;"/>
+                                <DatePicker fx:id="topProductsEndDate" style="-fx-font-size: 14px;"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Button text="Load Report" onAction="#handleLoadTopProducts"
+                                        styleClass="btn-action,btn-action-primary"/>
+                            </HBox>
+
+                            <Label fx:id="topProductsResultLabel" text="Select date range and click Load Report"
+                                   style="-fx-text-fill: #666; -fx-font-size: 14px;"/>
+
+                            <TableView fx:id="topProductsTable" styleClass="data-table" VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn fx:id="productRankColumn" text="Rank" prefWidth="80"/>
+                                    <TableColumn fx:id="productNameColumn" text="Product Name" prefWidth="300"/>
+                                    <TableColumn fx:id="productCategoryColumn" text="Category" prefWidth="150"/>
+                                    <TableColumn fx:id="productQtyColumn" text="Qty Sold" prefWidth="100"/>
+                                    <TableColumn fx:id="productRevenueColumn" text="Total Revenue" prefWidth="150"/>
+                                </columns>
+                            </TableView>
+
+                            <HBox spacing="15" alignment="CENTER_LEFT">
+                                <Button text="📥 Export Products CSV" onAction="#handleExportTopProductsCSV"
+                                        styleClass="btn-action,btn-action-success" prefWidth="200"/>
+                            </HBox>
+                        </VBox>
+                    </Tab>
+
+                    <!-- Category Sales Tab -->
+                    <Tab text="Sales by Category" closable="false">
+                        <VBox spacing="20">
+                            <padding>
+                                <Insets top="20" right="20" bottom="20" left="20"/>
+                            </padding>
+
+                            <HBox spacing="15" alignment="CENTER_LEFT">
+                                <Label text="Date Range:" style="-fx-font-size: 14px;"/>
+                                <DatePicker fx:id="categoryStartDate" style="-fx-font-size: 14px;"/>
+                                <Label text="to" style="-fx-font-size: 14px;"/>
+                                <DatePicker fx:id="categoryEndDate" style="-fx-font-size: 14px;"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Button text="Load Report" onAction="#handleLoadCategoryReport"
+                                        styleClass="btn-action,btn-action-primary"/>
+                            </HBox>
+
+                            <Label fx:id="categoryResultLabel" text="Select date range and click Load Report"
+                                   style="-fx-text-fill: #666; -fx-font-size: 14px;"/>
+
+                            <TableView fx:id="categorySalesTable" styleClass="data-table" VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn fx:id="categoryNameColumn" text="Category" prefWidth="250"/>
+                                    <TableColumn fx:id="categoryQtyColumn" text="Qty Sold" prefWidth="120"/>
+                                    <TableColumn fx:id="categoryRevenueColumn" text="Total Revenue" prefWidth="150"/>
+                                </columns>
+                            </TableView>
+
+                            <HBox spacing="15" alignment="CENTER_LEFT">
+                                <Button text="📥 Export Categories CSV" onAction="#handleExportCategoriesCSV"
+                                        styleClass="btn-action,btn-action-success" prefWidth="200"/>
+                            </HBox>
+                        </VBox>
+                    </Tab>
+
+                    <!-- Monthly Trends Tab -->
+                    <Tab text="Monthly Trends" closable="false">
+                        <VBox spacing="20">
+                            <padding>
+                                <Insets top="20" right="20" bottom="20" left="20"/>
+                            </padding>
+
+                            <HBox spacing="15" alignment="CENTER_LEFT">
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Button text="Load Trends" onAction="#handleLoadMonthlyTrends"
+                                        styleClass="btn-action,btn-action-primary"/>
+                            </HBox>
+
+                            <Label fx:id="trendsResultLabel" text="Loading monthly trends..."
+                                   style="-fx-text-fill: #666; -fx-font-size: 14px;"/>
+
+                            <TableView fx:id="monthlyTrendsTable" styleClass="data-table" VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn fx:id="monthColumn" text="Month" prefWidth="150"/>
+                                    <TableColumn fx:id="trendsOrdersColumn" text="Total Orders" prefWidth="120"/>
+                                    <TableColumn fx:id="trendsDeliveredColumn" text="Delivered" prefWidth="120"/>
+                                    <TableColumn fx:id="trendsPendingColumn" text="Pending" prefWidth="120"/>
+                                    <TableColumn fx:id="trendsRevenueColumn" text="Revenue" prefWidth="150"/>
+                                    <TableColumn fx:id="trendsAvgColumn" text="Avg Order Value" prefWidth="150"/>
+                                </columns>
+                            </TableView>
+
+                            <HBox spacing="15" alignment="CENTER_LEFT">
+                                <Button text="📥 Export Trends CSV" onAction="#handleExportTrendsCSV"
+                                        styleClass="btn-action,btn-action-success" prefWidth="200"/>
+                            </HBox>
+                        </VBox>
+                    </Tab>
+
+                </TabPane>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>
+

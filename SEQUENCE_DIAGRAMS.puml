@@ -1,0 +1,264 @@
+@startuml WonderlandToyStore_SequenceDiagrams
+!theme plain
+
+title Wonderland Toy Store - Key Sequence Diagrams
+
+' ==================== DIAGRAM 1: USER REGISTRATION ====================
+section User Registration Flow
+actor Customer
+participant RegisterController
+participant AuthService
+participant PasswordUtil
+participant UserDAO
+database MySQL
+
+Customer -> RegisterController: Enter registration details\n(username, email, password, fullName)
+activate RegisterController
+RegisterController -> RegisterController: Validate input
+note right: Check username/email\nnot duplicate, password\nmeetsrequirements
+
+RegisterController -> AuthService: register(user, password)
+activate AuthService
+AuthService -> PasswordUtil: hashPassword(password)
+activate PasswordUtil
+PasswordUtil -> PasswordUtil: Generate BCrypt hash
+return passwordHash
+AuthService -> UserDAO: createUser(user)
+activate UserDAO
+UserDAO -> MySQL: INSERT INTO users
+activate MySQL
+return success
+deactivate MySQL
+return userId
+return success
+RegisterController -> Customer: Auto-login & redirect to dashboard
+deactivate RegisterController
+
+' ==================== DIAGRAM 2: USER LOGIN ====================
+section User Login Flow
+actor Customer2 as Customer
+participant LoginController
+participant AuthService
+participant PasswordUtil
+participant UserDAO
+database MySQL
+
+Customer -> LoginController: Enter username & password
+activate LoginController
+LoginController -> AuthService: login(username, password)
+activate AuthService
+AuthService -> UserDAO: findByUsername(username)
+activate UserDAO
+UserDAO -> MySQL: SELECT * FROM users WHERE username = ?
+activate MySQL
+return userRecord
+deactivate MySQL
+deactivate UserDAO
+
+AuthService -> PasswordUtil: verifyPassword(password, storedHash)
+activate PasswordUtil
+PasswordUtil -> PasswordUtil: Compare BCrypt hashes
+return isMatch (true/false)
+
+alt Password Matches
+    AuthService -> AuthService: Set currentUser in session
+    AuthService -> LoginController: return User object
+    LoginController -> Customer: Redirect to appropriate dashboard\n(Admin or Customer)
+else Password Invalid
+    AuthService -> LoginController: return null
+    LoginController -> Customer: Show error message
+end
+deactivate LoginController
+
+' ==================== DIAGRAM 3: ADD TO CART ====================
+section Shopping - Add to Cart
+actor Customer3 as Customer
+participant ToysController
+participant CartService
+participant ToyDAO
+participant CartDAO
+database MySQL
+
+Customer -> ToysController: Click "Add to Cart"
+activate ToysController
+ToysController -> CartService: addToCart(userId, toyId, quantity)
+activate CartService
+CartService -> ToyDAO: findById(toyId)
+activate ToyDAO
+ToyDAO -> MySQL: SELECT * FROM toys WHERE toy_id = ?
+activate MySQL
+return toyRecord
+deactivate MySQL
+deactivate ToyDAO
+
+CartService -> CartService: Validate stock availability
+alt Stock Available
+    CartService -> CartDAO: addItem(userId, toyId, quantity)
+    activate CartDAO
+    CartDAO -> MySQL: INSERT INTO cart VALUES (...)
+    activate MySQL
+    return success
+    deactivate MySQL
+    deactivate CartDAO
+    CartService -> ToysController: return true
+    ToysController -> Customer: Show success message\nUpdate cart badge
+else Insufficient Stock
+    CartService -> ToysController: return false
+    ToysController -> Customer: Show error message
+end
+deactivate CartService
+deactivate ToysController
+
+' ==================== DIAGRAM 4: PLACE ORDER ====================
+section Checkout - Place Order
+actor Customer4 as Customer
+participant CheckoutController
+participant CartService
+participant OrderService
+participant ToyDAO
+participant CartDAO
+participant OrderDAO
+database MySQL
+
+Customer -> CheckoutController: Enter shipping address & click "Place Order"
+activate CheckoutController
+CheckoutController -> OrderService: placeOrder(userId, shippingAddress)
+activate OrderService
+
+OrderService -> CartService: validateCart(userId)
+activate CartService
+CartService -> CartDAO: getCartItems(userId)
+activate CartDAO
+CartDAO -> MySQL: SELECT * FROM cart WHERE user_id = ?
+activate MySQL
+return cartItems
+deactivate MySQL
+deactivate CartDAO
+CartService -> CartService: Validate all items still in stock
+return isValid (true/false)
+deactivate CartService
+
+alt Cart Valid
+    OrderService -> CartDAO: getCartItems(userId)
+    activate CartDAO
+    CartDAO -> MySQL: SELECT * FROM cart WHERE user_id = ?
+    activate MySQL
+    return cartItems
+    deactivate MySQL
+    deactivate CartDAO
+
+    OrderService -> OrderService: Calculate totals\n(Subtotal + Tax 7.5% + Shipping)
+
+    OrderService -> OrderDAO: createOrder(order)
+    activate OrderDAO
+    OrderDAO -> MySQL: INSERT INTO orders VALUES (...)
+    activate MySQL
+    return orderId
+    deactivate MySQL
+    deactivate OrderDAO
+
+    loop For each item in cart
+        OrderService -> OrderDAO: createOrderItem(orderItem)
+        activate OrderDAO
+        OrderDAO -> MySQL: INSERT INTO order_items VALUES (...)
+        activate MySQL
+        return success
+        deactivate MySQL
+        deactivate OrderDAO
+
+        OrderService -> ToyDAO: updateStock(toyId, newQuantity)
+        activate ToyDAO
+        ToyDAO -> MySQL: UPDATE toys SET stock_quantity = ? WHERE toy_id = ?
+        activate MySQL
+        return success
+        deactivate MySQL
+        deactivate ToyDAO
+    end
+
+    OrderService -> CartDAO: clearCart(userId)
+    activate CartDAO
+    CartDAO -> MySQL: DELETE FROM cart WHERE user_id = ?
+    activate MySQL
+    return success
+    deactivate MySQL
+    deactivate CartDAO
+
+    OrderService -> CheckoutController: return Order object
+    CheckoutController -> Customer: Show confirmation\nRedirect to Order History
+else Cart Invalid
+    OrderService -> CheckoutController: return null
+    CheckoutController -> Customer: Show error message
+end
+deactivate OrderService
+deactivate CheckoutController
+
+' ==================== DIAGRAM 5: ADMIN DASHBOARD LOAD ====================
+section Admin Dashboard Initialization
+actor Admin
+participant AdminDashboardController
+participant OrderService
+participant ToyService
+participant UserDAO
+participant OrderDAO
+participant ToyDAO
+database MySQL
+
+Admin -> AdminDashboardController: Load Dashboard
+activate AdminDashboardController
+AdminDashboardController -> AdminDashboardController: initialize()
+
+AdminDashboardController -> AdminDashboardController: Check if user is ADMIN
+alt Not Admin
+    AdminDashboardController -> Admin: Show error & logout
+else Is Admin
+    AdminDashboardController -> OrderService: getOrderStatistics()
+    activate OrderService
+    OrderService -> OrderDAO: getAllOrders()
+    activate OrderDAO
+    OrderDAO -> MySQL: SELECT COUNT(*), SUM(total_amount) FROM orders
+    activate MySQL
+    return statistics
+    deactivate MySQL
+    deactivate OrderDAO
+    return OrderStatistics
+    deactivate OrderService
+
+    AdminDashboardController -> UserDAO: getAllCustomers()
+    activate UserDAO
+    UserDAO -> MySQL: SELECT * FROM users WHERE role = 'CUSTOMER'
+    activate MySQL
+    return customers
+    deactivate MySQL
+    deactivate UserDAO
+
+    AdminDashboardController -> ToyService: getAllToys()
+    activate ToyService
+    ToyService -> ToyDAO: getAllToys()
+    activate ToyDAO
+    ToyDAO -> MySQL: SELECT * FROM toys
+    activate MySQL
+    return toys
+    deactivate MySQL
+    deactivate ToyDAO
+    return allToys
+    deactivate ToyService
+
+    AdminDashboardController -> ToyService: getLowStockToys()
+    activate ToyService
+    ToyService -> ToyDAO: getLowStockToys()
+    activate ToyDAO
+    ToyDAO -> MySQL: SELECT * FROM toys WHERE stock_quantity < 10
+    activate MySQL
+    return lowStockToys
+    deactivate MySQL
+    deactivate ToyDAO
+    return lowStockToys
+    deactivate ToyService
+
+    AdminDashboardController -> AdminDashboardController: Update UI with all statistics
+    AdminDashboardController -> Admin: Display Dashboard with:\n- 8 Metrics\n- Recent Orders (10)\n- Low Stock Alerts
+end
+deactivate AdminDashboardController
+
+@enduml
+

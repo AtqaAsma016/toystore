@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.wonderlandtoystore.controllers.CheckoutController"
+            stylesheets="@../css/checkout.css">
+
+    <!-- Top Navigation Bar -->
+    <top>
+        <HBox styleClass="top-nav" alignment="CENTER_LEFT" spacing="20">
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+
+            <Label text="🎪 Wonderland Toy Store" styleClass="nav-title"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label fx:id="userLabel" text="Welcome, User" styleClass="user-label"/>
+        </HBox>
+    </top>
+
+    <!-- Center - Checkout Content -->
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="checkout-scroll">
+            <HBox spacing="30" alignment="TOP_CENTER">
+                <padding>
+                    <Insets top="30" right="30" bottom="30" left="30"/>
+                </padding>
+
+                <!-- Left Side - Shipping Information -->
+                <VBox spacing="25" styleClass="checkout-section" HBox.hgrow="ALWAYS" maxWidth="600">
+                    <!-- Progress Indicator -->
+                    <HBox spacing="15" alignment="CENTER" styleClass="progress-bar">
+                        <VBox alignment="CENTER" spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="1" styleClass="step-number-active"/>
+                            <Label text="Shipping" styleClass="step-label-active"/>
+                        </VBox>
+                        <Separator HBox.hgrow="ALWAYS"/>
+                        <VBox alignment="CENTER" spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="2" styleClass="step-number"/>
+                            <Label text="Review" styleClass="step-label"/>
+                        </VBox>
+                        <Separator HBox.hgrow="ALWAYS"/>
+                        <VBox alignment="CENTER" spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="3" styleClass="step-number"/>
+                            <Label text="Complete" styleClass="step-label"/>
+                        </VBox>
+                    </HBox>
+
+                    <Separator/>
+
+                    <!-- Shipping Address Form -->
+                    <VBox spacing="20" styleClass="form-section">
+                        <Label text="📍 Shipping Address" styleClass="section-title"/>
+
+                        <VBox spacing="5">
+                            <Label text="Full Name *" styleClass="form-label"/>
+                            <TextField fx:id="fullNameField" promptText="Enter your full name"
+                                       styleClass="form-input"/>
+                        </VBox>
+
+                        <VBox spacing="5">
+                            <Label text="Phone Number *" styleClass="form-label"/>
+                            <TextField fx:id="phoneField" promptText="Enter your phone number"
+                                       styleClass="form-input"/>
+                        </VBox>
+
+                        <VBox spacing="5">
+                            <Label text="Address Line 1 *" styleClass="form-label"/>
+                            <TextField fx:id="address1Field" promptText="Street address, P.O. box"
+                                       styleClass="form-input"/>
+                        </VBox>
+
+                        <VBox spacing="5">
+                            <Label text="Address Line 2" styleClass="form-label"/>
+                            <TextField fx:id="address2Field" promptText="Apartment, suite, unit, building, floor, etc."
+                                       styleClass="form-input"/>
+                        </VBox>
+
+                        <HBox spacing="15">
+                            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                <Label text="City *" styleClass="form-label"/>
+                                <TextField fx:id="cityField" promptText="City"
+                                           styleClass="form-input"/>
+                            </VBox>
+
+                            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                <Label text="State/Province *" styleClass="form-label"/>
+                                <TextField fx:id="stateField" promptText="State"
+                                           styleClass="form-input"/>
+                            </VBox>
+                        </HBox>
+
+                        <HBox spacing="15">
+                            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                <Label text="ZIP/Postal Code *" styleClass="form-label"/>
+                                <TextField fx:id="zipField" promptText="ZIP Code"
+                                           styleClass="form-input"/>
+                            </VBox>
+
+                            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                <Label text="Country *" styleClass="form-label"/>
+                                <TextField fx:id="countryField" text="United States"
+                                           styleClass="form-input"/>
+                            </VBox>
+                        </HBox>
+
+                        <VBox spacing="5">
+                            <Label text="Delivery Instructions (Optional)" styleClass="form-label"/>
+                            <TextArea fx:id="instructionsArea" promptText="Add any special delivery instructions..."
+                                      styleClass="form-textarea" prefRowCount="3"/>
+                        </VBox>
+                    </VBox>
+
+                    <!-- Order Items Review -->
+                    <VBox spacing="15" styleClass="form-section">
+                        <Label text="🛒 Order Items" styleClass="section-title"/>
+
+                        <VBox fx:id="orderItemsContainer" spacing="10">
+                            <!-- Order items will be added here dynamically -->
+                        </VBox>
+                    </VBox>
+
+                    <!-- Action Buttons -->
+                    <HBox spacing="15" alignment="CENTER">
+                        <Button text="← Back to Cart" onAction="#handleBackToCart"
+                                styleClass="btn-secondary" prefWidth="180"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="placeOrderButton" text="Place Order" onAction="#handlePlaceOrder"
+                                styleClass="btn-place-order" prefWidth="180" prefHeight="45"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Right Side - Order Summary -->
+                <VBox spacing="20" styleClass="summary-panel" prefWidth="350" minWidth="350">
+                    <padding>
+                        <Insets top="25" right="25" bottom="25" left="25"/>
+                    </padding>
+
+                    <Label text="Order Summary" styleClass="summary-title"/>
+
+                    <Separator/>
+
+                    <!-- Summary Details -->
+                    <VBox spacing="15">
+                        <!-- Item Count -->
+                        <Label fx:id="itemCountLabel" text="0 items" styleClass="item-count-label"/>
+
+                        <!-- Subtotal -->
+                        <HBox alignment="CENTER_LEFT">
+                            <Label text="Subtotal:" styleClass="summary-label"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="subtotalLabel" text="PKR 0.00" styleClass="summary-value"/>
+                        </HBox>
+
+                        <!-- Tax -->
+                        <HBox alignment="CENTER_LEFT">
+                            <Label text="Tax (7.5%):" styleClass="summary-label"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="taxLabel" text="PKR 0.00" styleClass="summary-value"/>
+                        </HBox>
+
+                        <!-- Shipping -->
+                        <HBox alignment="CENTER_LEFT">
+                            <Label text="Shipping:" styleClass="summary-label"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="shippingLabel" text="PKR 0.00" styleClass="summary-value"/>
+                        </HBox>
+
+                        <Separator/>
+
+                        <!-- Total -->
+                        <HBox alignment="CENTER_LEFT">
+                            <Label text="Total:" styleClass="summary-label-total"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="totalLabel" text="PKR 0.00" styleClass="summary-value-total"/>
+                        </HBox>
+                    </VBox>
+
+                    <Separator/>
+
+                    <!-- Benefits Info -->
+                    <VBox spacing="10" styleClass="benefits-box">
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="✓" styleClass="benefit-icon"/>
+                            <Label text="Secure payment processing" styleClass="benefit-text" wrapText="true"/>
+                        </HBox>
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="✓" styleClass="benefit-icon"/>
+                            <Label text="Order tracking available" styleClass="benefit-text" wrapText="true"/>
+                        </HBox>
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="✓" styleClass="benefit-icon"/>
+                            <Label text="Easy returns within 30 days" styleClass="benefit-text" wrapText="true"/>
+                        </HBox>
+                    </VBox>
+
+                    <Region VBox.vgrow="ALWAYS"/>
+
+                    <!-- Security Info -->
+                    <VBox alignment="CENTER" spacing="5" styleClass="security-info">
+                        <Label text="🔒" styleClass="security-icon"/>
+                        <Label text="Your information is secure" styleClass="security-text"/>
+                    </VBox>
+                </VBox>
+            </HBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>
+

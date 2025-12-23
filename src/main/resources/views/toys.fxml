@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.wonderlandtoystore.controllers.ToysController"
+            stylesheets="@../css/toys.css">
+
+    <!-- Top Navigation Bar -->
+    <top>
+        <HBox styleClass="top-nav" alignment="CENTER_LEFT" spacing="20">
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+
+            <Label text="🎪 Wonderland Toy Store" styleClass="nav-title"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button text="🏠 Home" onAction="#handleHome" styleClass="nav-button"/>
+            <Button fx:id="cartButton" text="🛒 Cart (0)" onAction="#handleCart" styleClass="nav-button"/>
+            <Label fx:id="userLabel" text="Welcome, User" styleClass="user-label"/>
+            <Button text="Logout" onAction="#handleLogout" styleClass="btn-logout"/>
+        </HBox>
+    </top>
+
+    <!-- Left Sidebar - Filters -->
+    <left>
+        <VBox styleClass="sidebar" spacing="15" prefWidth="250">
+            <padding>
+                <Insets top="20" right="15" bottom="20" left="15"/>
+            </padding>
+
+            <!-- Search Section -->
+            <VBox spacing="10">
+                <Label text="Search Toys" styleClass="sidebar-title"/>
+                <TextField fx:id="searchField" promptText="Search by name..."
+                           styleClass="search-input"/>
+                <Button text="Search" onAction="#handleSearch" styleClass="btn-secondary"
+                        maxWidth="Infinity"/>
+            </VBox>
+
+            <Separator/>
+
+            <!-- Category Filter -->
+            <VBox spacing="10">
+                <Label text="Categories" styleClass="sidebar-title"/>
+                <Button text="All Toys" onAction="#handleShowAll" styleClass="category-button"
+                        maxWidth="Infinity"/>
+                <ScrollPane fitToWidth="true" styleClass="category-scroll">
+                    <VBox fx:id="categoryContainer" spacing="5"/>
+                </ScrollPane>
+            </VBox>
+
+            <Separator/>
+
+            <!-- Stock Filter -->
+            <VBox spacing="10">
+                <Label text="Availability" styleClass="sidebar-title"/>
+                <CheckBox fx:id="inStockCheckbox" text="In Stock Only"
+                          onAction="#handleFilterChange"/>
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- Clear Filters -->
+            <Button text="Clear All Filters" onAction="#handleClearFilters"
+                    styleClass="btn-clear" maxWidth="Infinity"/>
+        </VBox>
+    </left>
+
+    <!-- Center - Toys Grid -->
+    <center>
+        <VBox spacing="15">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <!-- Header with Results Count and Sort -->
+            <HBox alignment="CENTER_LEFT" spacing="20">
+                <Label fx:id="resultsLabel" text="Showing all toys" styleClass="results-label"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Sort by:" styleClass="sort-label"/>
+                <ComboBox fx:id="sortComboBox" styleClass="sort-combo" onAction="#handleSort"/>
+            </HBox>
+
+            <!-- Toys Grid -->
+            <ScrollPane fitToWidth="true" styleClass="toys-scroll">
+                <GridPane fx:id="toysGrid" hgap="20" vgap="20" styleClass="toys-grid">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                </GridPane>
+            </ScrollPane>
+
+            <!-- No Results Message -->
+            <VBox fx:id="noResultsBox" alignment="CENTER" spacing="10" visible="false" managed="false"
+                  styleClass="no-results">
+                <Label text="😕 No toys found" styleClass="no-results-title"/>
+                <Label text="Try adjusting your filters or search terms" styleClass="no-results-text"/>
+            </VBox>
+        </VBox>
+    </center>
+
+</BorderPane>

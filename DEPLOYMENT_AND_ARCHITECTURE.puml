@@ -1,0 +1,283 @@
+@startuml WonderlandToyStore_DeploymentDiagram
+!theme plain
+skinparam rectangleBackgroundColor #FFE4B5
+skinparam rectangleBorderColor #000000
+
+title Wonderland Toy Store - Deployment Architecture Diagram
+
+package "Client Layer" {
+    artifact "JavaFX Desktop\nApplication" as JFX_APP {
+        component "Admin\nDashboard UI"
+        component "Customer\nPortal UI"
+        component "Cart &\nCheckout UI"
+    }
+}
+
+package "Application Layer" {
+    artifact "Java Backend\n(JVM Runtime)" as BACKEND {
+        component "Controllers\nLayer" {
+            component "AdminDashboardController"
+            component "LoginController"
+            component "CartController"
+            component "CheckoutController"
+        }
+
+        component "Services\nLayer" {
+            component "AuthService"
+            component "OrderService"
+            component "ToyService"
+            component "CartService"
+            component "ReportService"
+        }
+
+        component "DAO Layer" {
+            component "UserDAO"
+            component "ToyDAO"
+            component "OrderDAO"
+            component "CartDAO"
+            component "CategoryDAO"
+            component "ReportDAO"
+        }
+
+        component "Utilities" {
+            component "Database\n(HikariCP)"
+            component "PasswordUtil\n(BCrypt)"
+            component "SceneManager"
+            component "CSVExporter"
+        }
+    }
+}
+
+package "Data Layer" {
+    artifact "MySQL Database\n8.x" as MYSQL {
+        database "wonderland_toystore" {
+            table "users"
+            table "toys"
+            table "categories"
+            table "orders"
+            table "order_items"
+            table "cart"
+            table "sales_reports"
+        }
+    }
+}
+
+package "External Services" {
+    artifact "File System" as FS {
+        folder "Product Images"
+        folder "CSS Styles"
+        folder "FXML Layouts"
+    }
+}
+
+JFX_APP --> BACKEND : HTTP/JSON\nor Direct Calls
+BACKEND --> MYSQL : JDBC\n(Connection Pool)
+BACKEND --> FS : Read/Write\nResources
+
+note right of JFX_APP
+  Desktop Application
+  Cross-platform (Windows, Mac, Linux)
+  Real-time UI Updates
+  JavaFX 21.0.6
+end note
+
+note right of BACKEND
+  Java 21 Runtime
+  Clean Architecture (MVC/DAO)
+  Multi-threaded Processing
+  Business Logic Layer
+end note
+
+note right of MYSQL
+  Primary Data Store
+  Transaction Support
+  ACID Compliance
+  Indexed Queries
+end note
+
+note right of FS
+  Static Assets
+  Configuration Files
+  Reports Export
+end note
+
+@enduml
+
+' ==================== ARCHITECTURE LAYERS ====================
+
+@startuml WonderlandToyStore_ArchitectureLayers
+!theme plain
+skinparam backgroundColor #F5F5F5
+
+title Wonderland Toy Store - 3-Tier Architecture
+
+package "Presentation Layer" #FFE8E8 {
+    component "JavaFX UI" {
+        component "Admin Dashboard"
+        component "Admin Manage Toys"
+        component "Admin View Orders"
+        component "Admin Reports"
+        component "Customer Dashboard"
+        component "Toys Catalog"
+        component "Shopping Cart"
+        component "Checkout"
+        component "Order History"
+        component "Login/Register"
+    }
+
+    note bottom
+        User Interface
+        Desktop Application
+        Event-driven
+        FXML + CSS Styling
+    end note
+}
+
+package "Business Logic Layer" #E8FFE8 {
+    component "Controllers" {
+        component "AdminDashboardController"
+        component "CartController"
+        component "CheckoutController"
+        component "LoginController"
+    }
+
+    component "Services" {
+        component "AuthService"
+        component "OrderService"
+        component "ToyService"
+        component "CartService"
+        component "ReportService"
+    }
+
+    component "Utilities" {
+        component "PasswordUtil (BCrypt)"
+        component "SceneManager"
+        component "CSVExporter"
+    }
+
+    note bottom
+        Application Logic
+        Business Rules
+        Validation
+        Calculations
+        Security
+    end note
+}
+
+package "Data Access Layer" #E8E8FF {
+    component "DAOs" {
+        component "UserDAO"
+        component "ToyDAO"
+        component "OrderDAO"
+        component "CartDAO"
+        component "CategoryDAO"
+        component "ReportDAO"
+    }
+
+    component "Database Utilities" {
+        component "Database Class (HikariCP)"
+        component "Connection Pool"
+        component "Prepared Statements"
+    }
+
+    note bottom
+        Data Persistence
+        JDBC Operations
+        SQL Queries
+        Transaction Management
+        Connection Pooling
+    end note
+}
+
+package "Data Layer" #FFFFE8 {
+    component "MySQL Database" {
+        database "users"
+        database "toys"
+        database "orders"
+        database "categories"
+        database "cart"
+        database "order_items"
+        database "sales_reports"
+    }
+
+    note bottom
+        Persistent Storage
+        Relational Data Model
+        Indexes & Constraints
+        Data Integrity
+    end note
+}
+
+[JavaFX UI] --> [Controllers]
+[Controllers] --> [Services]
+[Services] --> [DAOs]
+[DAOs] --> [MySQL Database]
+
+note right of [Presentation Layer]
+  HTTP/JSON-like
+  Communication
+  Event Handlers
+  Screen Navigation
+end note
+
+note right of [Business Logic Layer]
+  Service Pattern
+  Separation of Concerns
+  Reusable Components
+  Input Validation
+end note
+
+note right of [Data Access Layer]
+  DAO Pattern
+  JDBC Abstraction
+  Query Optimization
+  Connection Management
+end note
+
+note right of [Data Layer]
+  ACID Transactions
+  Referential Integrity
+  Data Redundancy
+  Backup & Recovery
+end note
+
+@enduml
+
+' ==================== COMPONENT INTERACTION ====================
+
+@startuml WonderlandToyStore_ComponentInteraction
+!theme plain
+
+title Wonderland Toy Store - Component Interaction Diagram
+
+component "Admin Dashboard\nController" as ADC
+component "Order Service" as OS
+component "Toy Service" as TS
+component "User DAO" as UD
+component "Order DAO" as OD
+component "Toy DAO" as TD
+database "MySQL" as DB
+
+ADC --> OS : 1. getOrderStatistics()
+OS --> OD : 2. getAllOrders()
+OD --> DB : 3. SELECT * FROM orders
+DB --> OD : 4. Return Order Data
+OD --> OS : 5. List<Order>
+OS --> ADC : 6. OrderStatistics
+
+ADC --> TS : 7. getLowStockToys()
+TS --> TD : 8. getLowStockToys()
+TD --> DB : 9. SELECT * FROM toys\nWHERE stock_quantity < 10
+DB --> TD : 10. Return Toy Data
+TD --> TS : 11. List<Toy>
+TS --> ADC : 12. Low Stock Alerts
+
+ADC --> UD : 13. getAllCustomers()
+UD --> DB : 14. SELECT * FROM users\nWHERE role = 'CUSTOMER'
+DB --> UD : 15. Return User Data
+UD --> ADC : 16. List<User>
+
+ADC --> ADC : 17. Update UI with\nall statistics
+
+@enduml
+

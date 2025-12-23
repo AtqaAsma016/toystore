@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.wonderlandtoystore.controllers.OrderHistoryController"
+            stylesheets="@../css/order_history.css">
+
+    <!-- Top Navigation Bar -->
+    <top>
+        <HBox styleClass="top-nav" alignment="CENTER_LEFT" spacing="20">
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+
+            <Label text="🎪 Wonderland Toy Store" styleClass="nav-title"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button text="🏠 Home" onAction="#handleHome" styleClass="nav-button"/>
+            <Button text="🛍️ Shop" onAction="#handleShop" styleClass="nav-button"/>
+            <Button fx:id="cartButton" text="🛒 Cart (0)" onAction="#handleCart" styleClass="nav-button"/>
+            <Label fx:id="userLabel" text="Welcome, User" styleClass="user-label"/>
+            <Button text="Logout" onAction="#handleLogout" styleClass="btn-logout"/>
+        </HBox>
+    </top>
+
+    <!-- Center - Order History Content -->
+    <center>
+        <VBox spacing="25">
+            <padding>
+                <Insets top="30" right="40" bottom="30" left="40"/>
+            </padding>
+
+            <!-- Page Header -->
+            <VBox spacing="10">
+                <Text text="📦 My Orders" styleClass="page-title"/>
+                <Label text="Track and view your order history" styleClass="page-subtitle"/>
+            </VBox>
+
+            <!-- Filter Section -->
+            <HBox spacing="15" alignment="CENTER_LEFT" styleClass="filter-section">
+                <padding>
+                    <Insets top="15" right="20" bottom="15" left="20"/>
+                </padding>
+
+                <Label text="Filter by Status:" styleClass="filter-label"/>
+                <ComboBox fx:id="statusFilterCombo" styleClass="filter-combo"
+                          onAction="#handleFilter" prefWidth="180"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Label fx:id="orderCountLabel" text="0 orders" styleClass="order-count-label"/>
+            </HBox>
+
+            <!-- Orders List -->
+            <ScrollPane fitToWidth="true" styleClass="orders-scroll" VBox.vgrow="ALWAYS">
+                <VBox fx:id="ordersContainer" spacing="20">
+                    <!-- Orders will be added here dynamically -->
+                </VBox>
+            </ScrollPane>
+
+            <!-- Empty State -->
+            <VBox fx:id="emptyStateBox" alignment="CENTER" spacing="15" visible="false"
+                  managed="false" styleClass="empty-state">
+                <Text text="📦" styleClass="empty-icon"/>
+                <Label text="No orders yet" styleClass="empty-title"/>
+                <Label text="Start shopping to see your orders here!" styleClass="empty-text"/>
+                <Button text="Start Shopping" onAction="#handleShop" styleClass="btn-primary"/>
+            </VBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>

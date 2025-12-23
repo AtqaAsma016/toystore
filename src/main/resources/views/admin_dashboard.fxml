@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.wonderlandtoystore.controllers.AdminDashboardController"
+            stylesheets="@../css/admin.css">
+
+    <!-- Top Navigation Bar -->
+    <top>
+        <HBox styleClass="admin-nav" alignment="CENTER_LEFT" spacing="20">
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+
+            <Label text="🎪 Wonderland Toy Store - Admin Panel" styleClass="nav-title"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label fx:id="adminLabel" text="Admin" styleClass="admin-label"/>
+            <Button text="Logout" onAction="#handleLogout" styleClass="btn-logout"/>
+        </HBox>
+    </top>
+
+    <!-- Left Sidebar - Navigation Menu -->
+    <left>
+        <VBox styleClass="admin-sidebar" spacing="5" prefWidth="220">
+            <padding>
+                <Insets top="20" right="10" bottom="20" left="10"/>
+            </padding>
+
+            <Label text="NAVIGATION" styleClass="sidebar-section-title"/>
+
+            <Button text="📊 Dashboard" onAction="#handleDashboard"
+                    styleClass="menu-button,menu-button-active" maxWidth="Infinity"/>
+
+            <Separator/>
+
+            <Label text="MANAGE" styleClass="sidebar-section-title"/>
+
+            <Button text="🧸 Manage Toys" onAction="#handleManageToys"
+                    styleClass="menu-button" maxWidth="Infinity"/>
+
+            <Button text="📁 Manage Categories" onAction="#handleManageCategories"
+                    styleClass="menu-button" maxWidth="Infinity"/>
+
+            <Button text="📦 View Orders" onAction="#handleViewOrders"
+                    styleClass="menu-button" maxWidth="Infinity"/>
+
+            <Button text="👥 View Customers" onAction="#handleViewCustomers"
+                    styleClass="menu-button" maxWidth="Infinity"/>
+
+            <Separator/>
+
+            <Label text="REPORTS" styleClass="sidebar-section-title"/>
+
+            <Button text="📊 View Reports" onAction="#handleGenerateReport"
+                    styleClass="menu-button" maxWidth="Infinity"/>
+
+            <Separator/>
+
+            <Label text="ALERTS" styleClass="sidebar-section-title"/>
+
+            <Button fx:id="lowStockButton" text="⚠️ Low Stock Alerts (0)"
+                    onAction="#handleLowStock" styleClass="menu-button,menu-button-warning"
+                    maxWidth="Infinity"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <VBox styleClass="sidebar-info" spacing="5">
+                <Label text="System Info" styleClass="sidebar-info-title"/>
+                <Label fx:id="systemTimeLabel" text="Loading..." styleClass="sidebar-info-text"/>
+            </VBox>
+        </VBox>
+    </left>
+
+    <!-- Center - Dashboard Content -->
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="dashboard-scroll">
+            <VBox spacing="25">
+                <padding>
+                    <Insets top="30" right="30" bottom="30" left="30"/>
+                </padding>
+
+                <!-- Welcome Header -->
+                <VBox spacing="5">
+                    <Text text="Dashboard Overview" styleClass="page-title"/>
+                    <Label text="Monitor your store's performance and manage inventory"
+                           styleClass="page-subtitle"/>
+                </VBox>
+
+                <!-- Statistics Cards Row 1 -->
+                <GridPane hgap="20" vgap="20">
+                    <!-- Total Orders Card -->
+                    <VBox styleClass="stat-card,stat-card-blue" GridPane.columnIndex="0"
+                          prefWidth="250" prefHeight="140">
+                        <padding>
+                            <Insets top="20" right="20" bottom="20" left="20"/>
+                        </padding>
+                        <Label text="📦" styleClass="stat-icon"/>
+                        <Label text="Total Orders" styleClass="stat-label"/>
+                        <Label fx:id="totalOrdersLabel" text="0" styleClass="stat-value"/>
+                    </VBox>
+
+                    <!-- Pending Orders Card -->
+                    <VBox styleClass="stat-card,stat-card-yellow" GridPane.columnIndex="1"
+                          prefWidth="250" prefHeight="140">
+                        <padding>
+                            <Insets top="20" right="20" bottom="20" left="20"/>
+                        </padding>
+                        <Label text="⏳" styleClass="stat-icon"/>
+                        <Label text="Pending Orders" styleClass="stat-label"/>
+                        <Label fx:id="pendingOrdersLabel" text="0" styleClass="stat-value"/>
+                    </VBox>
+
+                    <!-- Total Revenue Card -->
+                    <VBox styleClass="stat-card,stat-card-green" GridPane.columnIndex="2"
+                          prefWidth="250" prefHeight="140">
+                        <padding>
+                            <Insets top="20" right="20" bottom="20" left="20"/>
+                        </padding>
+                        <Label text="💰" styleClass="stat-icon"/>
+                        <Label text="Total Revenue" styleClass="stat-label"/>
+                        <Label fx:id="totalRevenueLabel" text="Dashboard Overview" styleClass="stat-value"/>
+                    </VBox>
+
+                    <!-- Total Customers Card -->
+                    <VBox styleClass="stat-card,stat-card-purple" GridPane.columnIndex="3"
+                          prefWidth="250" prefHeight="140">
+                        <padding>
+                            <Insets top="20" right="20" bottom="20" left="20"/>
+                        </padding>
+                        <Label text="👥" styleClass="stat-icon"/>
+                        <Label text="Total Customers" styleClass="stat-label"/>
+                        <Label fx:id="totalCustomersLabel" text="0" styleClass="stat-value"/>
+                    </VBox>
+                </GridPane>
+
+                <!-- Statistics Cards Row 2 -->
+                <GridPane hgap="20" vgap="20">
+                    <!-- Total Toys Card -->
+                    <VBox styleClass="stat-card,stat-card-info" GridPane.columnIndex="0"
+                          prefWidth="250" prefHeight="140">
+                        <padding>
+                            <Insets top="20" right="20" bottom="20" left="20"/>
+                        </padding>
+                        <Label text="🎯" styleClass="stat-icon"/>
+                        <Label text="Total Products" styleClass="stat-label"/>
+                        <Label fx:id="totalToysLabel" text="0" styleClass="stat-value"/>
+                    </VBox>
+
+                    <!-- Low Stock Card -->
+                    <VBox styleClass="stat-card,stat-card-orange" GridPane.columnIndex="1"
+                          prefWidth="250" prefHeight="140">
+                        <padding>
+                            <Insets top="20" right="20" bottom="20" left="20"/>
+                        </padding>
+                        <Label text="⚠️" styleClass="stat-icon"/>
+                        <Label text="Low Stock Items" styleClass="stat-label"/>
+                        <Label fx:id="lowStockLabel" text="0" styleClass="stat-value"/>
+                    </VBox>
+
+                    <!-- Out of Stock Card -->
+                    <VBox styleClass="stat-card,stat-card-red" GridPane.columnIndex="2"
+                          prefWidth="250" prefHeight="140">
+                        <padding>
+                            <Insets top="20" right="20" bottom="20" left="20"/>
+                        </padding>
+                        <Label text="🚫" styleClass="stat-icon"/>
+                        <Label text="Out of Stock" styleClass="stat-label"/>
+                        <Label fx:id="outOfStockLabel" text="0" styleClass="stat-value"/>
+                    </VBox>
+
+                    <!-- Categories Card -->
+                    <VBox styleClass="stat-card,stat-card-teal" GridPane.columnIndex="3"
+                          prefWidth="250" prefHeight="140">
+                        <padding>
+                            <Insets top="20" right="20" bottom="20" left="20"/>
+                        </padding>
+                        <Label text="📁" styleClass="stat-icon"/>
+                        <Label text="Categories" styleClass="stat-label"/>
+                        <Label fx:id="totalCategoriesLabel" text="0" styleClass="stat-value"/>
+                    </VBox>
+                </GridPane>
+
+                <!-- Recent Activity Section -->
+                <VBox spacing="15" styleClass="section-card">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+                        <Label text="📋 Recent Orders" styleClass="section-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="View All Orders" onAction="#handleViewOrders"
+                                styleClass="btn-link"/>
+                    </HBox>
+
+                    <TableView fx:id="recentOrdersTable" styleClass="data-table">
+                        <columns>
+                            <TableColumn fx:id="orderIdColumn" text="Order ID" prefWidth="100"/>
+                            <TableColumn fx:id="orderDateColumn" text="Date" prefWidth="180"/>
+                            <TableColumn fx:id="customerColumn" text="Customer" prefWidth="200"/>
+                            <TableColumn fx:id="itemsColumn" text="Items" prefWidth="100"/>
+                            <TableColumn fx:id="totalColumn" text="Total" prefWidth="120"/>
+                            <TableColumn fx:id="statusColumn" text="Status" prefWidth="150"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <!-- Low Stock Alerts Section -->
+                <VBox spacing="15" styleClass="section-card,alert-card">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+                        <Label text="⚠️ Low Stock Alerts" styleClass="section-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="Manage Inventory" onAction="#handleManageToys"
+                                styleClass="btn-link"/>
+                    </HBox>
+
+                    <TableView fx:id="lowStockTable" styleClass="data-table">
+                        <columns>
+                            <TableColumn fx:id="toyIdColumn" text="ID" prefWidth="80"/>
+                            <TableColumn fx:id="toyNameColumn" text="Toy Name" prefWidth="300"/>
+                            <TableColumn fx:id="categoryColumn" text="Category" prefWidth="150"/>
+                            <TableColumn fx:id="stockColumn" text="Stock" prefWidth="100"/>
+                            <TableColumn fx:id="priceColumn" text="Price" prefWidth="120"/>
+                        </columns>
+                    </TableView>
+
+                    <Label fx:id="noLowStockLabel" text="✓ All products are well stocked!"
+                           styleClass="success-message" visible="false" managed="false"/>
+                </VBox>
+
+                <!-- Quick Actions -->
+                <VBox spacing="15" styleClass="section-card">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+
+                    <Label text="⚡ Quick Actions" styleClass="section-title"/>
+
+                    <HBox spacing="15">
+                        <Button text="+ Add New Toy" onAction="#handleAddToy"
+                                styleClass="btn-action,btn-action-primary" prefWidth="180"/>
+
+                        <Button text="+ Add Category" onAction="#handleAddCategory"
+                                styleClass="btn-action,btn-action-secondary" prefWidth="180"/>
+
+                        <Button text="📊 Generate Report" onAction="#handleGenerateReport"
+                                styleClass="btn-action,btn-action-info" prefWidth="180"/>
+
+                        <Button text="🔄 Refresh Data" onAction="#handleRefresh"
+                                styleClass="btn-action,btn-action-success" prefWidth="180"/>
+                    </HBox>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

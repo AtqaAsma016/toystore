@@ -1,0 +1,134 @@
+@startuml WonderlandToyStore_ERDiagram
+!theme plain
+skinparam linetype ortho
+
+title Wonderland Toy Store - Entity Relationship Diagram (ERD)
+
+entity users {
+    *user_id : INT [PK]
+    --
+    username : VARCHAR(50) [UNIQUE]
+    email : VARCHAR(100) [UNIQUE]
+    password_hash : VARCHAR(255)
+    full_name : VARCHAR(100)
+    role : ENUM ('CUSTOMER', 'ADMIN')
+    created_at : DATETIME
+}
+
+entity categories {
+    *category_id : INT [PK]
+    --
+    category_name : VARCHAR(50) [UNIQUE]
+    description : TEXT
+    created_at : DATETIME
+}
+
+entity toys {
+    *toy_id : INT [PK]
+    --
+    toy_name : VARCHAR(100)
+    description : TEXT
+    price : DECIMAL(10,2)
+    stock_quantity : INT
+    category_id : INT [FK]
+    image_url : VARCHAR(255)
+    created_at : DATETIME
+    updated_at : DATETIME
+}
+
+entity orders {
+    *order_id : INT [PK]
+    --
+    user_id : INT [FK]
+    subtotal : DECIMAL(10,2)
+    tax_amount : DECIMAL(10,2)
+    shipping_cost : DECIMAL(10,2)
+    total_amount : DECIMAL(10,2)
+    status : ENUM ('PENDING', 'COMPLETED', 'CANCELLED')
+    shipping_address : VARCHAR(255)
+    created_at : DATETIME
+}
+
+entity order_items {
+    *order_item_id : INT [PK]
+    --
+    order_id : INT [FK]
+    toy_id : INT [FK]
+    quantity : INT
+    unit_price : DECIMAL(10,2)
+}
+
+entity cart {
+    *cart_item_id : INT [PK]
+    --
+    user_id : INT [FK]
+    toy_id : INT [FK]
+    quantity : INT
+    added_at : DATETIME
+}
+
+entity sales_reports {
+    *report_id : INT [PK]
+    --
+    report_date : DATE
+    total_sales : DECIMAL(10,2)
+    total_orders : INT
+    total_customers : INT
+    avg_order_value : DECIMAL(10,2)
+    top_product_id : INT [FK]
+}
+
+' Relationships
+users ||--o{ orders : "places"
+users ||--o{ cart : "has"
+
+categories ||--o{ toys : "contains"
+toys ||--o{ order_items : "included_in"
+toys ||--o{ cart : "in_cart"
+
+orders ||--o{ order_items : "contains"
+orders ||--o{ sales_reports : "generates"
+
+note right of users
+  Stores user accounts
+  for both customers
+  and administrators
+end note
+
+note right of categories
+  Product categories
+  (e.g., Puzzles, Dolls,
+  Action Figures, etc.)
+end note
+
+note right of toys
+  Product inventory
+  with stock tracking
+  and pricing
+end note
+
+note right of orders
+  Customer orders with
+  calculated totals
+  (subtotal, tax, shipping)
+end note
+
+note right of order_items
+  Individual items
+  in each order
+end note
+
+note right of cart
+  Temporary shopping
+  cart items for
+  customers
+end note
+
+note right of sales_reports
+  Aggregated sales data
+  for reporting and
+  analytics
+end note
+
+@enduml
+

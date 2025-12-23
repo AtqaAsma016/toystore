@@ -1,0 +1,323 @@
+@startuml WonderlandToyStore_ClassDiagram
+!theme plain
+skinparam classBackgroundColor #FFE4B5
+skinparam classBorderColor #000000
+
+title Wonderland Toy Store - Class Diagram (Simplified)
+
+' Models
+package Models {
+    class User {
+        - userId: int
+        - username: String
+        - email: String
+        - passwordHash: String
+        - fullName: String
+        - role: UserRole
+        - createdAt: LocalDateTime
+        --
+        + isAdmin(): boolean
+        + getters/setters
+    }
+
+    enum UserRole {
+        CUSTOMER
+        ADMIN
+    }
+
+    class Toy {
+        - toyId: int
+        - toyName: String
+        - description: String
+        - price: BigDecimal
+        - stockQuantity: int
+        - categoryId: int
+        - categoryName: String
+        - imageUrl: String
+        --
+        + getFormattedPrice(): String
+        + isInStock(): boolean
+        + isLowStock(): boolean
+    }
+
+    class Order {
+        - orderId: int
+        - userId: int
+        - subtotal: BigDecimal
+        - taxAmount: BigDecimal
+        - shippingCost: BigDecimal
+        - totalAmount: BigDecimal
+        - status: OrderStatus
+        - shippingAddress: String
+        - createdAt: LocalDateTime
+        --
+        + getFormattedTotal(): String
+        + getFormattedOrderDate(): String
+        + getTotalItems(): int
+    }
+
+    enum OrderStatus {
+        PENDING
+        COMPLETED
+        CANCELLED
+    }
+
+    class OrderItem {
+        - orderItemId: int
+        - orderId: int
+        - toyId: int
+        - quantity: int
+        - unitPrice: BigDecimal
+    }
+
+    class CartItem {
+        - cartItemId: int
+        - userId: int
+        - toyId: int
+        - quantity: int
+        - addedAt: LocalDateTime
+    }
+
+    class Category {
+        - categoryId: int
+        - categoryName: String
+        - description: String
+        - createdAt: LocalDateTime
+    }
+}
+
+' Services
+package Services {
+    class AuthService {
+        + login(username, password): User
+        + register(user, password): boolean
+        + validatePassword(password): boolean
+    }
+
+    class OrderService {
+        - orderDAO: OrderDAO
+        - cartDAO: CartDAO
+        - toyDAO: ToyDAO
+        --
+        + placeOrder(userId, address): Order
+        + getOrderStatistics(): OrderStatistics
+        + getAllOrders(): List<Order>
+        + getOrdersByStatus(status): List<Order>
+        + updateOrderStatus(orderId, status): boolean
+    }
+
+    class ToyService {
+        - toyDAO: ToyDAO
+        - categoryDAO: CategoryDAO
+        --
+        + createToy(toy): int
+        + updateToy(toy): boolean
+        + deleteToy(toyId): boolean
+        + getAllToys(): List<Toy>
+        + getToysByCategory(catId): List<Toy>
+        + getLowStockToys(): List<Toy>
+        + getOutOfStockToys(): List<Toy>
+    }
+
+    class CartService {
+        - cartDAO: CartDAO
+        - toyDAO: ToyDAO
+        --
+        + addToCart(userId, toyId, qty): boolean
+        + removeFromCart(userId, cartItemId): boolean
+        + updateQuantity(userId, itemId, qty): boolean
+        + getCartItems(userId): List<CartItem>
+        + getCartSummary(userId): CartSummary
+        + clearCart(userId): boolean
+        + validateCart(userId): ValidationResult
+    }
+
+    class ReportService {
+        - reportDAO: ReportDAO
+        --
+        + getDailySalesReport(date): SalesReport
+        + getWeeklySalesReport(week): SalesReport
+        + getMonthlySalesReport(month): SalesReport
+        + getTopSellingProducts(limit): List<Product>
+        + getProductSalesReport(): List<ProductSalesReport>
+    }
+}
+
+' DAOs
+package DAO {
+    class UserDAO {
+        + createUser(user): boolean
+        + findById(userId): User
+        + findByUsername(username): User
+        + findByEmail(email): User
+        + getAllCustomers(): List<User>
+        + updateUser(user): boolean
+        + deleteUser(userId): boolean
+    }
+
+    class ToyDAO {
+        + createToy(toy): int
+        + findById(toyId): Toy
+        + getAllToys(): List<Toy>
+        + getToysByCategory(catId): List<Toy>
+        + updateToy(toy): boolean
+        + deleteToy(toyId): boolean
+        + updateStock(toyId, qty): boolean
+    }
+
+    class OrderDAO {
+        + createOrder(order): int
+        + findById(orderId): Order
+        + getAllOrders(): List<Order>
+        + getOrdersByUserId(userId): List<Order>
+        + getOrdersByStatus(status): List<Order>
+        + updateOrderStatus(id, status): boolean
+    }
+
+    class CartDAO {
+        + addItem(userId, toyId, qty): boolean
+        + removeItem(cartItemId): boolean
+        + getCartItems(userId): List<CartItem>
+        + updateQuantity(itemId, qty): boolean
+        + clearCart(userId): boolean
+    }
+
+    class CategoryDAO {
+        + createCategory(cat): int
+        + findById(catId): Category
+        + getAllCategories(): List<Category>
+        + updateCategory(cat): boolean
+        + deleteCategory(catId): boolean
+    }
+
+    class ReportDAO {
+        + getSalesByDate(date): ReportData
+        + getSalesByDateRange(start, end): ReportData
+        + getProductSales(): List<Product>
+        + getCustomerStats(): CustomerStats
+    }
+}
+
+' Utilities
+package Utilities {
+    class Database {
+        - {static} instance: Database
+        - dataSource: HikariDataSource
+        --
+        + {static} getInstance(): Database
+        + getConnection(): Connection
+        + testConnection(): boolean
+    }
+
+    class PasswordUtil {
+        + hashPassword(password): String
+        + verifyPassword(password, hash): boolean
+        + generateSalt(): String
+    }
+
+    class SceneManager {
+        - {static} instance: SceneManager
+        - currentUser: User
+        - primaryStage: Stage
+        --
+        + {static} getInstance(): SceneManager
+        + switchScene(fxml, title, user): void
+        + logout(): void
+    }
+
+    class CSVExporter {
+        + exportToCSV(data, filename): boolean
+        + exportOrders(orders, filename): boolean
+        + exportProducts(products, filename): boolean
+    }
+}
+
+' Controllers
+package Controllers {
+    class AdminDashboardController {
+        - orderService: OrderService
+        - toyService: ToyService
+        - userDAO: UserDAO
+        --
+        + initialize(): void
+        + loadStatistics(): void
+        + loadRecentOrders(): void
+        + loadLowStockAlerts(): void
+    }
+
+    class AdminManageToysController {
+        - toyService: ToyService
+        --
+        + initialize(): void
+        + handleAddToy(): void
+        + handleEditToy(): void
+        + handleDeleteToy(): void
+    }
+
+    class LoginController {
+        - authService: AuthService
+        --
+        + initialize(): void
+        + handleLogin(): void
+        + handleRegisterClick(): void
+    }
+
+    class CartController {
+        - cartService: CartService
+        - toyService: ToyService
+        --
+        + initialize(): void
+        + loadCartItems(): void
+        + handleUpdateQuantity(): void
+        + handleCheckout(): void
+    }
+
+    class CheckoutController {
+        - orderService: OrderService
+        --
+        + initialize(): void
+        + handlePlaceOrder(): void
+    }
+}
+
+' Relationships
+User --> UserRole
+Toy --> Category
+Order --> OrderStatus
+Order --> OrderItem
+Order --> User
+OrderItem --> Toy
+CartItem --> User
+CartItem --> Toy
+
+AuthService --> UserDAO
+OrderService --> OrderDAO
+OrderService --> CartDAO
+OrderService --> ToyDAO
+ToyService --> ToyDAO
+ToyService --> CategoryDAO
+CartService --> CartDAO
+CartService --> ToyDAO
+ReportService --> ReportDAO
+
+AdminDashboardController --> OrderService
+AdminDashboardController --> ToyService
+AdminManageToysController --> ToyService
+LoginController --> AuthService
+CartController --> CartService
+CartController --> ToyService
+CheckoutController --> OrderService
+
+UserDAO --> Database
+ToyDAO --> Database
+OrderDAO --> Database
+CartDAO --> Database
+CategoryDAO --> Database
+ReportDAO --> Database
+
+AuthService --> PasswordUtil
+LoginController --> SceneManager
+AdminDashboardController --> SceneManager
+
+@enduml
+

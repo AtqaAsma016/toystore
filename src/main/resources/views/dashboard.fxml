@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane fx:id="rootPane"
+            prefWidth="1920" prefHeight="1080"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.wonderlandtoystore.controllers.DashboardController"
+            stylesheets="@../css/admin.css"> <!-- apply admin.css so sidebar buttons match admin style -->
+
+    <!-- LEFT SIDEBAR -->
+    <left>
+        <VBox spacing="20" alignment="TOP_CENTER"
+              styleClass="admin-sidebar" prefWidth="220"> <!-- use admin sidebar styles -->
+
+            <Label text="Menu" styleClass="sidebar-section-title"/>
+
+            <Separator style="-fx-background-color: rgba(255,255,255,0.2);"/>
+
+            <Button fx:id="btnSidebarHome" text="🏠 Home" onAction="#openDashboard" styleClass="menu-button"/>
+            <Button fx:id="btnSidebarProducts" text="🛍️ Shop" onAction="#openProducts" styleClass="menu-button"/>
+            <Button fx:id="btnSidebarOrders" text="📦 My Orders" onAction="#openOrderHistory" styleClass="menu-button"/>
+            <Button fx:id="btnSidebarCart" text="🛒 Cart" onAction="#openCart" styleClass="menu-button"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Separator style="-fx-background-color: rgba(255,255,255,0.2);"/>
+
+            <Button fx:id="btnLogout" text="🚪 Logout" onAction="#handleLogout"
+                    styleClass="menu-button"/>
+
+        </VBox>
+    </left>
+
+    <!-- TOP HEADER -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20"
+              style="-fx-padding: 15; -fx-background-color: white; -fx-border-color: #dddddd; -fx-border-width: 0 0 1 0;">
+
+            <Label text="🎠 Wonderland Toy Store"
+                   style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <TextField fx:id="searchField"
+                       promptText="Search toys..."
+                       prefWidth="400"
+                       style="-fx-font-size: 16px; -fx-padding: 8;"/>
+
+            <Button fx:id="btnSearch" text="🔍 Search" onAction="#handleSearch"
+                    style="-fx-font-size: 14px; -fx-background-color: #667eea;
+                           -fx-text-fill: white; -fx-padding: 8 20; -fx-cursor: hand;"/>
+
+            <Label fx:id="userLabel" text="Welcome, Guest"
+                   style="-fx-font-size: 14px; -fx-text-fill: #333;"/>
+
+            <Button fx:id="btnCart" text="🛒 Cart (0)" onAction="#openCart"
+                    style="-fx-font-size: 16px; -fx-background-color: #4CAF50;
+                           -fx-text-fill: white; -fx-padding: 8 20; -fx-cursor: hand;"/>
+
+        </HBox>
+    </top>
+
+    <!-- CENTER AREA -->
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="true">
+            <VBox spacing="25" style="-fx-padding: 30;" alignment="TOP_CENTER">
+
+            <!-- DASHBOARD STAT CARDS -->
+            <HBox spacing="25" alignment="CENTER">
+
+                <VBox spacing="10" alignment="CENTER"
+                      style="-fx-padding: 20; -fx-background-color: white; -fx-background-radius: 12;
+                             -fx-effect: dropshadow(gaussian, #ddd, 10, 0, 0, 2); -fx-min-width: 200;">
+                    <Label text="Total Products" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                    <Label fx:id="totalProductsLabel" text="0" style="-fx-font-size: 28px; -fx-text-fill: #2C3E50;"/>
+                </VBox>
+
+                <VBox spacing="10" alignment="CENTER"
+                      style="-fx-padding: 20; -fx-background-color: white; -fx-background-radius: 12;
+                             -fx-effect: dropshadow(gaussian, #ddd, 10, 0, 0, 2); -fx-min-width: 200;">
+                    <Label text="Total Revenue" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                    <Label fx:id="totalSalesLabel" style="-fx-font-size: 28px; -fx-text-fill: #27ae60;"/>
+                </VBox>
+
+                <VBox spacing="10" alignment="CENTER"
+                      style="-fx-padding: 20; -fx-background-color: white; -fx-background-radius: 12;
+                             -fx-effect: dropshadow(gaussian, #ddd, 10, 0, 0, 2); -fx-min-width: 200;">
+                    <Label text="Total Customers" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                    <Label fx:id="totalCustomersLabel" text="0" style="-fx-font-size: 28px; -fx-text-fill: #2C3E50;"/>
+                </VBox>
+
+                <VBox spacing="10" alignment="CENTER"
+                      style="-fx-padding: 20; -fx-background-color: white; -fx-background-radius: 12;
+                             -fx-effect: dropshadow(gaussian, #ddd, 10, 0, 0, 2); -fx-min-width: 200;">
+                    <Label text="My Orders" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                    <Label fx:id="totalOrdersLabel" text="0" style="-fx-font-size: 28px; -fx-text-fill: #667eea;"/>
+                </VBox>
+
+            </HBox>
+
+            <!-- QUICK ACTION BUTTONS -->
+            <HBox spacing="20" alignment="CENTER">
+                <Button text="🛍️ Browse Products" onAction="#openProducts"
+                        style="-fx-font-size: 16px; -fx-background-color: #667eea; -fx-text-fill: white;
+                               -fx-padding: 15 30; -fx-cursor: hand; -fx-background-radius: 8;"/>
+
+                <Button text="📦 View My Orders" onAction="#openOrderHistory"
+                        style="-fx-font-size: 16px; -fx-background-color: #3498db; -fx-text-fill: white;
+                               -fx-padding: 15 30; -fx-cursor: hand; -fx-background-radius: 8;"/>
+
+                <Button text="🛒 Go to Cart" onAction="#openCart"
+                        style="-fx-font-size: 16px; -fx-background-color: #27ae60; -fx-text-fill: white;
+                               -fx-padding: 15 30; -fx-cursor: hand; -fx-background-radius: 8;"/>
+            </HBox>
+
+            <!-- MAIN DYNAMIC CONTENT (ALL FXML LOADS HERE) -->
+            <StackPane fx:id="contentArea" prefHeight="600" prefWidth="1600"
+                       style="-fx-background-color: #f9f9f9; -fx-background-radius: 12;
+                              -fx-padding: 20; -fx-effect: dropshadow(gaussian, #ddd, 10, 0, 0, 2);">
+
+                <!-- Welcome Message (Default Content) -->
+                <VBox alignment="CENTER" spacing="20">
+                    <Label text="Welcome to Wonderland Toy Store!"
+                           style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+                    <Label text="Select an option from the menu to get started"
+                           style="-fx-font-size: 18px; -fx-text-fill: #666;"/>
+                </VBox>
+
+            </StackPane>
+
+        </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>
+

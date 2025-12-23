@@ -1,0 +1,266 @@
+@startuml WonderlandToyStore_UseCaseDiagram
+!theme plain
+skinparam actorBackgroundColor #FFD700
+skinparam actorBorderColor #000000
+skinparam usecaseBackgroundColor #87CEEB
+skinparam usecastBorderColor #000000
+skinparam packageBackgroundColor #E0E0E0
+skinparam componentBackgroundColor #FFE4B5
+
+title Wonderland Toy Store - Use Case Diagram
+
+' Define Actors
+actor Customer as C
+actor Admin as A
+actor System as S
+actor Database as DB
+
+' Customer Package
+package "Customer Portal" #FFE8E8 {
+    usecase "Register Account" as UC1
+    usecase "Login" as UC2
+    usecase "View Toys" as UC3
+    usecase "Search Toys" as UC4
+    usecase "Filter by Category" as UC5
+    usecase "View Toy Details" as UC6
+    usecase "Add to Cart" as UC7
+    usecase "Remove from Cart" as UC8
+    usecase "Update Cart Quantity" as UC9
+    usecase "View Cart" as UC10
+    usecase "Proceed to Checkout" as UC11
+    usecase "Enter Shipping Address" as UC12
+    usecase "View Order Summary" as UC13
+    usecase "Place Order" as UC14
+    usecase "View Order History" as UC15
+    usecase "Track Order" as UC16
+    usecase "Logout" as UC17
+}
+
+' Admin Package
+package "Admin Panel" #E8FFE8 {
+    usecase "Admin Login" as UC18
+    usecase "View Dashboard" as UC19
+    usecase "View Statistics" as UC20
+    usecase "View Recent Orders" as UC21
+    usecase "View Low Stock Alerts" as UC22
+    usecase "Manage Toys" as UC23
+    usecase "Add Toy" as UC24
+    usecase "Edit Toy" as UC25
+    usecase "Delete Toy" as UC26
+    usecase "Update Stock" as UC27
+    usecase "Manage Categories" as UC28
+    usecase "Add Category" as UC29
+    usecase "Edit Category" as UC30
+    usecase "Delete Category" as UC31
+    usecase "View All Orders" as UC32
+    usecase "Update Order Status" as UC33
+    usecase "View All Customers" as UC34
+    usecase "View Customer Details" as UC35
+    usecase "Generate Reports" as UC36
+    usecase "View Daily Report" as UC37
+    usecase "View Weekly Report" as UC38
+    usecase "View Monthly Report" as UC39
+    usecase "Export Report to CSV" as UC40
+    usecase "View Top Products" as UC41
+    usecase "Admin Logout" as UC42
+}
+
+' System & Security Package
+package "System & Security" #E8E8FF {
+    usecase "Hash Password (BCrypt)" as UC43
+    usecase "Verify Password" as UC44
+    usecase "Validate Input" as UC45
+    usecase "Check Authorization" as UC46
+    usecase "Manage Connections" as UC47
+    usecase "Calculate Tax & Shipping" as UC48
+    usecase "Update Inventory" as UC49
+}
+
+' Database Package
+package "Database Operations" #FFFFE8 {
+    usecase "Store User Data" as UC50
+    usecase "Store Toy Data" as UC51
+    usecase "Store Order Data" as UC52
+    usecase "Store Cart Data" as UC53
+    usecase "Store Category Data" as UC54
+    usecase "Store Report Data" as UC55
+    usecase "Retrieve User Data" as UC56
+    usecase "Retrieve Toy Data" as UC57
+    usecase "Retrieve Order Data" as UC58
+    usecase "Retrieve Cart Data" as UC59
+    usecase "Retrieve Category Data" as UC60
+    usecase "Update Order Data" as UC61
+}
+
+' Customer Relationships
+C --> UC1 : Initiates
+C --> UC2 : Initiates
+C --> UC3 : Views
+C --> UC4 : Uses
+C --> UC5 : Uses
+C --> UC6 : Views
+C --> UC7 : Adds
+C --> UC8 : Removes
+C --> UC9 : Updates
+C --> UC10 : Views
+C --> UC11 : Initiates
+C --> UC12 : Provides
+C --> UC13 : Reviews
+C --> UC14 : Performs
+C --> UC15 : Views
+C --> UC16 : Checks
+C --> UC17 : Initiates
+
+' Customer Use Case Dependencies
+UC1 --> UC43 : <<include>>
+UC1 --> UC45 : <<include>>
+UC2 --> UC44 : <<include>>
+UC2 --> UC46 : <<include>>
+UC3 --> UC57 : <<include>>
+UC4 --> UC57 : <<include>>
+UC5 --> UC57 : <<include>>
+UC6 --> UC57 : <<include>>
+UC7 --> UC49 : <<include>>
+UC8 --> UC49 : <<include>>
+UC9 --> UC49 : <<include>>
+UC10 --> UC59 : <<include>>
+UC11 --> UC48 : <<include>>
+UC12 --> UC45 : <<include>>
+UC13 --> UC48 : <<include>>
+UC14 --> UC51 : <<include>>
+UC14 --> UC52 : <<include>>
+UC14 --> UC49 : <<include>>
+UC14 --> UC53 : <<include>>
+UC15 --> UC58 : <<include>>
+UC16 --> UC58 : <<include>>
+
+' Admin Relationships
+A --> UC18 : Initiates
+A --> UC19 : Views
+A --> UC20 : Analyzes
+A --> UC21 : Monitors
+A --> UC22 : Checks
+A --> UC23 : Manages
+A --> UC28 : Manages
+A --> UC32 : Views
+A --> UC33 : Updates
+A --> UC34 : Views
+A --> UC36 : Generates
+A --> UC42 : Initiates
+
+' Admin Toy Management
+UC23 --> UC24 : <<extend>>
+UC23 --> UC25 : <<extend>>
+UC23 --> UC26 : <<extend>>
+UC23 --> UC27 : <<extend>>
+UC24 --> UC45 : <<include>>
+UC24 --> UC51 : <<include>>
+UC25 --> UC45 : <<include>>
+UC25 --> UC51 : <<include>>
+UC26 --> UC51 : <<include>>
+UC27 --> UC49 : <<include>>
+
+' Admin Category Management
+UC28 --> UC29 : <<extend>>
+UC28 --> UC30 : <<extend>>
+UC28 --> UC31 : <<extend>>
+UC29 --> UC45 : <<include>>
+UC29 --> UC54 : <<include>>
+UC30 --> UC45 : <<include>>
+UC30 --> UC54 : <<include>>
+UC31 --> UC54 : <<include>>
+
+' Admin Orders & Customers
+UC32 --> UC58 : <<include>>
+UC33 --> UC61 : <<include>>
+UC34 --> UC56 : <<include>>
+UC35 --> UC56 : <<include>>
+
+' Admin Reports
+UC36 --> UC37 : <<extend>>
+UC36 --> UC38 : <<extend>>
+UC36 --> UC39 : <<extend>>
+UC36 --> UC40 : <<extend>>
+UC36 --> UC41 : <<extend>>
+UC37 --> UC55 : <<include>>
+UC38 --> UC55 : <<include>>
+UC39 --> UC55 : <<include>>
+UC40 --> UC55 : <<include>>
+UC41 --> UC55 : <<include>>
+
+' Dashboard Metrics
+UC19 --> UC20 : <<include>>
+UC19 --> UC21 : <<include>>
+UC19 --> UC22 : <<include>>
+UC20 --> UC58 : <<include>>
+UC21 --> UC58 : <<include>>
+UC22 --> UC51 : <<include>>
+
+' Admin Authorization
+UC18 --> UC44 : <<include>>
+UC18 --> UC46 : <<include>>
+UC42 --> UC46 : <<include>>
+
+' System Operations
+S --> UC43 : Uses
+S --> UC44 : Uses
+S --> UC45 : Uses
+S --> UC46 : Uses
+S --> UC47 : Uses
+S --> UC48 : Uses
+S --> UC49 : Uses
+
+' Database Relationships
+DB --> UC50 : Stores
+DB --> UC51 : Stores
+DB --> UC52 : Stores
+DB --> UC53 : Stores
+DB --> UC54 : Stores
+DB --> UC55 : Stores
+DB --> UC56 : Retrieves
+DB --> UC57 : Retrieves
+DB --> UC58 : Retrieves
+DB --> UC59 : Retrieves
+DB --> UC60 : Retrieves
+DB --> UC61 : Updates
+
+note right of C
+  Customer can:
+  - Browse and search toys
+  - Manage shopping cart
+  - Place orders
+  - Track orders
+  - View order history
+end note
+
+note right of A
+  Admin can:
+  - Monitor dashboard
+  - Manage inventory
+  - Process orders
+  - View customers
+  - Generate reports
+end note
+
+note bottom of UC1
+  New customer registration
+  with validation
+end note
+
+note bottom of UC2
+  Secure login with
+  BCrypt password verification
+end note
+
+note bottom of UC14
+  Creates order, clears cart,
+  updates inventory
+end note
+
+note bottom of UC36
+  Generate sales reports
+  and export to CSV
+end note
+
+@enduml
+

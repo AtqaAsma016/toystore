@@ -1,0 +1,172 @@
+                                            -- =====================================================
+                                            -- WONDERLAND TOY STORE - FULL DATABASE SETUP (MySQL 8+)
+                                            -- This script is safe to run multiple times. It drops and recreates the schema
+                                            -- in a FK-safe order and leaves sample data insertion commented out for security.
+                                            --
+                                            -- Usage: run in MySQL client or Workbench. Example (PowerShell):
+                                            -- mysql -u root -p < wonderland_full_setup.mysql.txt
+                                            -- =====================================================
+
+                                            SET FOREIGN_KEY_CHECKS = 0;
+
+                                            CREATE DATABASE IF NOT EXISTS `wonderland_toystore`
+                                              DEFAULT CHARACTER SET = utf8mb4
+                                              DEFAULT COLLATE = utf8mb4_unicode_ci;
+
+                                            USE `wonderland_toystore`;
+
+                                            -- DROP existing tables in FK-safe order
+                                            DROP TABLE IF EXISTS order_items;
+                                            DROP TABLE IF EXISTS orders;
+                                            DROP TABLE IF EXISTS cart;
+                                            DROP TABLE IF EXISTS toys;
+                                            DROP TABLE IF EXISTS categories;
+                                            DROP TABLE IF EXISTS users;
+
+                                            -- =====================================================
+                                            -- CATEGORIES
+                                            -- =====================================================
+                                            CREATE TABLE IF NOT EXISTS categories (
+                                              category_id INT AUTO_INCREMENT PRIMARY KEY,
+                                              category_name VARCHAR(100) NOT NULL UNIQUE,
+                                              description TEXT,
+                                              created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                                            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+                                            -- =====================================================
+                                            -- USERS
+                                            -- =====================================================
+                                            CREATE TABLE IF NOT EXISTS users (
+                                              user_id INT AUTO_INCREMENT PRIMARY KEY,
+                                              username VARCHAR(100) NOT NULL UNIQUE,
+                                              email VARCHAR(255) NOT NULL UNIQUE,
+                                              password_hash VARCHAR(255) NOT NULL,
+                                              full_name VARCHAR(255) NOT NULL,
+                                              role ENUM('ADMIN','CUSTOMER') NOT NULL DEFAULT 'CUSTOMER',
+                                              created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                                            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+                                            -- =====================================================
+                                            -- TOYS
+                                            -- =====================================================
+                                            CREATE TABLE IF NOT EXISTS toys (
+                                              toy_id INT AUTO_INCREMENT PRIMARY KEY,
+                                              toy_name VARCHAR(255) NOT NULL,
+                                              description TEXT,
+                                              price DECIMAL(10,2) NOT NULL,
+                                              stock_quantity INT NOT NULL DEFAULT 0,
+                                              category_id INT NOT NULL,
+                                              image_url VARCHAR(255),
+                                              created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                                              CONSTRAINT fk_toys_category FOREIGN KEY (category_id)
+                                                REFERENCES categories(category_id)
+                                                ON DELETE RESTRICT
+                                            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+                                            -- =====================================================
+                                            -- CART
+                                            -- =====================================================
+                                            CREATE TABLE IF NOT EXISTS cart (
+                                              cart_id INT AUTO_INCREMENT PRIMARY KEY,
+                                              user_id INT NOT NULL,
+                                              toy_id INT NOT NULL,
+                                              quantity INT NOT NULL DEFAULT 1,
+                                              added_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                                              UNIQUE KEY ux_cart_user_toy (user_id, toy_id),
+                                              INDEX idx_cart_user (user_id),
+                                              CONSTRAINT fk_cart_user FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
+                                              CONSTRAINT fk_cart_toy FOREIGN KEY (toy_id) REFERENCES toys(toy_id) ON DELETE CASCADE
+                                            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+                                            -- =====================================================
+                                            -- ORDERS
+                                            -- =====================================================
+                                            CREATE TABLE IF NOT EXISTS orders (
+                                              order_id INT AUTO_INCREMENT PRIMARY KEY,
+                                              user_id INT NOT NULL,
+                                              subtotal DECIMAL(10,2) NOT NULL,
+                                              tax DECIMAL(10,2) NOT NULL,
+                                              shipping DECIMAL(10,2) NOT NULL,
+                                              total DECIMAL(10,2) NOT NULL,
+                                              status ENUM('PENDING','PROCESSING','SHIPPED','DELIVERED','CANCELLED') NOT NULL DEFAULT 'PENDING',
+                                              shipping_address VARCHAR(500) NOT NULL,
+                                              created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                                              CONSTRAINT fk_orders_user FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+                                            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+                                            -- =====================================================
+                                            -- ORDER ITEMS
+                                            -- =====================================================
+                                            CREATE TABLE IF NOT EXISTS order_items (
+                                              order_item_id INT AUTO_INCREMENT PRIMARY KEY,
+                                              order_id INT NOT NULL,
+                                              toy_id INT NOT NULL,
+                                              quantity INT NOT NULL,
+                                              price_at_purchase DECIMAL(10,2) NOT NULL,
+                                              CONSTRAINT fk_order_items_order FOREIGN KEY (order_id) REFERENCES orders(order_id) ON DELETE CASCADE,
+                                              CONSTRAINT fk_order_items_toy FOREIGN KEY (toy_id) REFERENCES toys(toy_id) ON DELETE RESTRICT
+                                            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+                                            -- =====================================================
+                                            -- PRICE HISTORY (for audit trail and price change tracking)
+                                            -- =====================================================
+                                            CREATE TABLE IF NOT EXISTS price_history (
+                                              price_history_id INT AUTO_INCREMENT PRIMARY KEY,
+                                              toy_id INT NOT NULL,
+                                              old_price DECIMAL(10,2),
+                                              new_price DECIMAL(10,2) NOT NULL,
+                                              changed_by INT,
+                                              changed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                                              INDEX idx_price_history_toy (toy_id),
+                                              CONSTRAINT fk_price_history_toy FOREIGN KEY (toy_id) REFERENCES toys(toy_id) ON DELETE CASCADE,
+                                              CONSTRAINT fk_price_history_user FOREIGN KEY (changed_by) REFERENCES users(user_id) ON DELETE SET NULL
+                                            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+                                            -- =====================================================
+                                            -- SAMPLE DATA (COMMENTED OUT)
+                                            -- =====================================================
+                                            -- NOTE: The sample users below were intentionally commented out because
+                                            -- the placeholder password hashes will not allow login. Generate real
+                                            -- BCrypt hashes (work factor 12 recommended) using the project's utility
+                                            -- at src/main/java/com/example/wonderlandtoystore/utils/GeneratePasswordHashes.java
+                                            -- or via your IDE, then INSERT the users below with the generated hashes.
+                                            --
+                                            -- Example (after generating real hashes):
+                                            -- INSERT INTO users (username, email, password_hash, full_name, role) VALUES
+                                            --   ('admin', 'admin@wonderland.com', '$2a$12$REPLACE_WITH_ADMIN_HASH', 'System Administrator', 'ADMIN');
+                                            --
+                                            -- INSERT INTO users (username, email, password_hash, full_name, role) VALUES
+                                            --   ('sample_customer', 'customer@example.com', '$2a$12$REPLACE_WITH_CUSTOMER_HASH', 'Sample Customer', 'CUSTOMER');
+                                            --
+                                            -- Below are safe sample inserts for categories, toys, cart, orders and order_items.
+                                            -- They reference user_id = 2 and order_id = 1 — insert sample users first if you want
+                                            -- those cart/orders to reference real users.
+
+                                            INSERT INTO categories (category_name, description) VALUES
+                                              ('Action Figures','Superhero action figures'),
+                                              ('Dolls','Fashion and baby dolls'),
+                                              ('Board Games','Family board games'),
+                                              ('Educational Toys','STEM learning toys'),
+                                              ('Outdoor Toys','Outdoor play items'),
+                                              ('Building Sets','Construction toys'),
+                                              ('Stuffed Animals','Plush toys'),
+                                              ('Puzzles','Jigsaw puzzles');
+
+                                            INSERT INTO toys (toy_name, description, price, stock_quantity, category_id, image_url) VALUES
+                                              ('Superhero Captain Action Figure','12-inch figure',7122.15,50,1,'hero1.jpg'),
+                                              ('Fashion Diva Doll','Fashion doll',8547.15,60,2,'hero1.jpg'),
+                                              ('Family Strategy Game','Strategy board game',12822.15,35,3,'hero1.jpg'),
+                                              ('STEM Robot Kit','Build a robot',25647.15,20,4,'hero1.jpg'),
+                                              ('Kids Mountain Bike 20 inch','Kids bike',42747.15,15,5,'hero1.jpg'),
+                                              ('Mega Building Blocks 500pc','Building blocks',16617.15,40,6,'hero1.jpg'),
+                                              ('Teddy Bear Giant Plush','24-inch plush',9972.15,50,7,'hero1.jpg'),
+                                              ('World Map Puzzle 1000pc','Map puzzle',8547.15,40,8,'hero1.jpg');
+
+                                            -- Cart / Orders sample (requires sample users to exist)
+                                            -- INSERT INTO cart (user_id, toy_id, quantity) VALUES (2,1,2), (2,4,1);
+                                            -- INSERT INTO orders (user_id, subtotal, tax, shipping, total, status, shipping_address)
+                                            --   VALUES (2,14244.30,1068.75,1707.15,17020.20,'DELIVERED','123 Main St, Wonderland City');
+                                            -- INSERT INTO order_items (order_id, toy_id, quantity, price_at_purchase) VALUES (1,1,2,7122.15);
+
+                                            SET FOREIGN_KEY_CHECKS = 1;
+
